@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>CAESAR AI | Intelligence Engine</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #080808;
+    color: #f5f1e8;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px;
+    border-bottom: 1px solid #302819;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #d6ad55;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 20px;
+}
+
+.back {
+    color: #d6ad55;
+    text-decoration: none;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+h1 {
+    color: #d6ad55;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.chat {
+    background: #111;
+    border: 1px solid #302819;
+    border-radius: 10px;
+    min-height: 55vh;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.bot {
+    background: #1c1912;
+    border-left: 3px solid #d6ad55;
+}
+
+.user {
+    background: #222;
+    border-left: 3px solid #777;
+}
+
+.label {
+    color: #d6ad55;
+    font-size: 12px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #151515;
+    border: 1px solid #42351f;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    background: #d6ad55;
+    border: none;
+    border-radius: 6px;
+    padding: 0 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+}
+
+.note {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media(max-width: 500px) {
+    .input-area { flex-direction: column; }
+    button { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CAESAR</div>
+    <a class="back" href="index.html">← Home</a>
+</header>
+
+<main>
+    <h1>CAESAR AI</h1>
+    <p class="subtitle">THE INTELLIGENCE ENGINE</p>
+
+    <div class="chat" id="chat">
+        <div class="message bot">
+            <div class="label">CAESAR AI</div>
+            Welcome to CAESAR COMMAND.
+
+            I am the intelligence interface for this ecosystem.
+
+            I can help you explore ideas, plan projects, understand technology and develop strategies.
+
+            What shall we build today?
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input
+            id="userInput"
+            type="text"
+            placeholder="Ask CAESAR AI something..."
+            autocomplete="off"
+        >
+        <button id="sendButton" onclick="sendMessage()">SEND</button>
+    </div>
+
+    <p class="note">
+        CAESAR AI interface preview. AI service connection is not yet active.
+    </p>
+</main>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("userInput");
+const sendButton = document.getElementById("sendButton");
+
+function addMessage(sender, text, type) {
+    const box = document.createElement("div");
+    box.className = "message " + type;
+
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = sender;
+
+    const content = document.createElement("div");
+    content.textContent = text;
+
+    box.appendChild(label);
+    box.appendChild(content);
+    chat.appendChild(box);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    addMessage("YOU", message, "user");
+    input.value = "";
+
+    addMessage(
+        "CAESAR AI",
+        "Your message has been received. The AI intelligence service is not connected yet. That is our next development milestone.",
+        "bot"
+    );
+}
+
+input.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
