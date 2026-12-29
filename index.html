@@ -1,758 +1,544 @@
-<!DOCTYPE html><html lang="en">
+<!doctype html>
+
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="CAESAR COMMAND — The Empire of Builders. Think. Create. Execute.">
-<link rel="manifest" href="manifest.json">
-<title>CAESAR COMMAND | The Empire of Builders</title><style>
-:root {
-    --bg: #080808;
-    --panel: #111111;
-    --gold: #d6ad55;
-    --gold-light: #ffe2a0;
-    --red: #a51e32;
-    --blue: #00c8ff;
-    --text: #f4f0e8;
-    --muted: #96918a;
-    --border: rgba(214,173,85,.22);
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<title>THE LEGION | CAESAR COMMAND</title><style>
+:root{
+--bg:#08090c;
+--gold:#e0b65f;
+--gold2:#f2d48c;
+--red:#8d1d2c;
+--muted:#a5a6ad;
+--line:#594522;
+--panel:#15171e;
 }
 
-* {margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box}
 
-html {scroll-behavior:smooth}
-
-body {
-    background:
-        radial-gradient(ellipse at 50% 0%, #211b10 0%, transparent 42%),
-        var(--bg);
-    color:var(--text);
-    font-family:Arial,sans-serif;
-    min-height:100vh;
-    overflow-x:hidden;
+body{
+margin:0;
+background:
+radial-gradient(circle at 80% 0,#30121a,transparent 32%),
+radial-gradient(circle at 0 50%,#17120b,transparent 30%),
+var(--bg);
+color:#f4f0e8;
+font:15px/1.6 Arial,sans-serif;
+padding:18px;
 }
 
-a {color:inherit;text-decoration:none}
-button {font-family:inherit;cursor:pointer}
+main{max-width:1050px;margin:auto}
 
-header {
-    width:100%;
-    padding:17px 6%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    border-bottom:1px solid var(--border);
-    background:rgba(8,8,8,.92);
-    position:sticky;
-    top:0;
-    z-index:100;
-    backdrop-filter:blur(12px);
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--line);
+padding:10px 0 18px;
+gap:10px;
 }
 
-.brand {display:flex;align-items:center;gap:12px}
-
-.brand-icon {
-    width:42px;
-    height:42px;
-    border:1px solid var(--gold);
-    border-radius:12px;
-    display:grid;
-    place-items:center;
-    color:var(--gold-light);
-    font-size:25px;
-    box-shadow:0 0 18px rgba(214,173,85,.15);
+.brand{
+color:var(--gold);
+font:bold 19px Georgia;
+letter-spacing:3px;
+text-decoration:none;
 }
 
-.brand-name {
-    font-size:15px;
-    font-weight:800;
-    letter-spacing:2px;
+.brand small{
+display:block;
+color:var(--muted);
+font:10px Arial;
+letter-spacing:3px;
 }
 
-.brand-sub {
-    color:var(--muted);
-    font-size:9px;
-    letter-spacing:2px;
-    margin-top:4px;
+.back,.ghost{
+border:1px solid var(--line);
+background:#171920;
+color:var(--gold);
+border-radius:9px;
+padding:9px 13px;
+text-decoration:none;
+cursor:pointer;
 }
 
-.status {color:#7ee5a1;font-size:10px;letter-spacing:1px}
+.hero{padding:45px 0 22px}
 
-.status::before {
-    content:"";
-    display:inline-block;
-    width:7px;
-    height:7px;
-    background:#53dc87;
-    border-radius:50%;
-    margin-right:7px;
-    box-shadow:0 0 9px #53dc87;
+.eyebrow{
+font-size:11px;
+letter-spacing:3px;
+color:var(--gold);
 }
 
-main {
-    width:100%;
-    max-width:1150px;
-    margin:auto;
-    padding:25px 6% 100px;
+h1{
+font:clamp(38px,7vw,65px) Georgia;
+color:var(--gold2);
+margin:12px 0;
+letter-spacing:2px;
 }
 
-.hero {text-align:center;padding:45px 10px 35px}
+h2,h3{font-family:Georgia;color:var(--gold2)}
 
-.eyebrow {
-    color:var(--gold);
-    letter-spacing:4px;
-    font-size:10px;
-    margin-bottom:18px;
+.muted{color:var(--muted)}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+margin:22px 0;
 }
 
-.hero h1 {
-    font-size:clamp(29px,7vw,53px);
-    line-height:1.15;
-    letter-spacing:2px;
-    margin-bottom:15px;
+.card{
+background:linear-gradient(145deg,#1b1d25,#101116);
+border:1px solid var(--line);
+border-radius:15px;
+padding:19px;
+margin:14px 0;
+box-shadow:0 10px 30px #0005;
 }
 
-.hero h1 span {
-    color:var(--gold);
-    text-shadow:0 0 25px rgba(214,173,85,.25);
+.card h2{margin-top:0}
+
+.action{
+background:linear-gradient(120deg,#a8792d,#e9cb7e);
+color:#17120a;
+border:0;
+border-radius:8px;
+padding:11px 16px;
+font-weight:bold;
+cursor:pointer;
 }
 
-.hero-description {
-    max-width:550px;
-    margin:auto;
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.7;
+.action:hover{filter:brightness(1.1)}
+
+.field{
+width:100%;
+padding:12px;
+margin:6px 0;
+background:#090b10;
+color:white;
+border:1px solid #42434b;
+border-radius:8px;
+font:inherit;
 }
 
-.core {
-    width:175px;
-    height:175px;
-    margin:35px auto 25px;
-    border-radius:50%;
-    border:1px solid rgba(0,200,255,.5);
-    display:grid;
-    place-items:center;
-    position:relative;
-    box-shadow:
-        0 0 25px rgba(0,200,255,.12),
-        inset 0 0 30px rgba(0,200,255,.08);
-    animation:pulse 3s infinite ease-in-out;
+textarea.field{min-height:100px;resize:vertical}
+
+.tag{
+display:inline-block;
+border:1px solid var(--line);
+border-radius:20px;
+padding:3px 10px;
+color:var(--gold);
+font-size:11px;
+margin:3px;
 }
 
-.core::before,.core::after {
-    content:"";
-    position:absolute;
-    border:1px solid rgba(214,173,85,.4);
-    border-radius:50%;
+.section{
+font:26px Georgia;
+color:var(--gold2);
+margin-top:38px;
+border-bottom:1px solid #ffffff15;
+padding-bottom:10px;
 }
 
-.core::before {inset:12px}
-.core::after {inset:-9px;border-color:rgba(0,200,255,.25)}
-
-.core-letter {
-    font-size:75px;
-    font-weight:900;
-    color:var(--gold-light);
-    text-shadow:0 0 25px rgba(0,200,255,.6);
+.item{
+border-top:1px solid #ffffff18;
+padding:15px 0;
+overflow-wrap:anywhere;
 }
 
-@keyframes pulse {
-    0%,100% {transform:scale(1)}
-    50% {transform:scale(1.04)}
+.item:first-child{border-top:0}
+
+.item b{color:#f2d48c}
+
+.item-actions{margin-top:10px}
+
+.delete{
+background:#271318;
+border:1px solid #702a36;
+color:#e8a1a9;
+padding:6px 10px;
+border-radius:7px;
+cursor:pointer;
+font-size:11px;
 }
 
-.primary-button {
-    display:inline-block;
-    background:linear-gradient(135deg,#a77b2c,#f0d18a);
-    color:#100d07;
-    border:none;
-    border-radius:7px;
-    padding:14px 25px;
-    font-size:11px;
-    font-weight:900;
-    letter-spacing:2px;
-    transition:.25s;
+.empty{
+color:#777;
+padding:15px 0;
+font-size:13px;
 }
 
-.primary-button:hover {
-    transform:translateY(-3px);
-    box-shadow:0 8px 25px rgba(214,173,85,.2);
+.stat{
+font:28px Georgia;
+color:var(--gold);
 }
 
-.section-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:35px 0 18px;
+.stat-label{
+font-size:11px;
+color:var(--muted);
+letter-spacing:1px;
 }
 
-.section-heading h2 {font-size:15px;letter-spacing:2px}
-.section-heading span {color:var(--gold);font-size:10px}
-
-.stats {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
+.stat-card{
+background:#111319;
+border:1px solid #594522;
+padding:15px;
+border-radius:12px;
+text-align:center;
 }
 
-.stat-card {
-    background:linear-gradient(145deg,#171717,#0d0d0d);
-    border:1px solid var(--border);
-    padding:17px 10px;
-    border-radius:10px;
-    text-align:center;
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:20px 0;
 }
 
-.stat-number {
-    color:var(--gold);
-    font-size:22px;
-    font-weight:800;
-    margin-bottom:6px;
+.footer{
+text-align:center;
+color:#777;
+border-top:1px solid var(--line);
+padding:25px 10px;
+margin-top:40px;
+font-size:10px;
+letter-spacing:2px;
 }
 
-.stat-label {color:var(--muted);font-size:9px;letter-spacing:1px}
+.small-note{font-size:12px;color:#888}
 
-.environments {
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:13px;
+@media(max-width:700px){
+.grid{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(3,1fr)}
+body{padding:13px}
 }
-
-.panel {
-    background:
-        linear-gradient(145deg,rgba(214,173,85,.06),transparent 55%),
-        var(--panel);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:20px 16px;
-    min-height:150px;
-    transition:.25s;
-    position:relative;
-    overflow:hidden;
-    display:block;
-}
-
-.panel:hover {
-    border-color:var(--gold);
-    transform:translateY(-3px);
-    box-shadow:0 8px 25px rgba(214,173,85,.08);
-}
-
-.panel-icon {font-size:25px;margin-bottom:15px}
-
-.panel h3 {font-size:13px;letter-spacing:1px;margin-bottom:8px}
-
-.panel p {color:var(--muted);font-size:11px;line-height:1.6}
-
-.panel-action {
-    color:var(--gold);
-    font-size:9px;
-    letter-spacing:1px;
-    margin-top:15px;
-    display:block;
-}
-
-.panel.featured {border-color:rgba(0,200,255,.3)}
-.panel.featured .panel-icon {color:var(--blue)}
-
-.panel.blueprint {
-    border-color:rgba(214,173,85,.55);
-    background:
-        linear-gradient(145deg,rgba(214,173,85,.13),transparent 65%),
-        var(--panel);
-}
-
-.panel.blueprint .panel-icon {color:var(--gold-light)}
-
-.motto {
-    margin-top:35px;
-    text-align:center;
-    padding:30px 15px;
-    border-top:1px solid var(--border);
-    border-bottom:1px solid var(--border);
-}
-
-.motto h2 {
-    color:var(--gold-light);
-    font-size:clamp(16px,4vw,23px);
-    letter-spacing:2px;
-    line-height:1.5;
-}
-
-.motto p {
-    color:var(--muted);
-    font-size:10px;
-    letter-spacing:2px;
-    margin-top:12px;
-}
-
-.workspace {
-    margin-top:30px;
-    background:var(--panel);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:20px;
-}
-
-.workspace h3 {
-    color:var(--gold);
-    font-size:13px;
-    letter-spacing:1px;
-    margin-bottom:12px;
-}
-
-.workspace textarea {
-    width:100%;
-    min-height:100px;
-    background:#090909;
-    border:1px solid #29251d;
-    color:var(--text);
-    padding:12px;
-    border-radius:7px;
-    resize:vertical;
-    outline:none;
-    font-size:12px;
-    line-height:1.6;
-}
-
-.workspace textarea:focus {border-color:var(--gold)}
-
-.workspace button {
-    margin-top:10px;
-    padding:10px 17px;
-    background:#211b10;
-    color:var(--gold);
-    border:1px solid var(--border);
-    border-radius:6px;
-    font-size:10px;
-    letter-spacing:1px;
-}
-
-.console-button {
-    position:fixed;
-    right:18px;
-    bottom:85px;
-    width:52px;
-    height:52px;
-    border-radius:50%;
-    border:1px solid var(--gold);
-    background:#17130b;
-    color:var(--gold-light);
-    font-size:21px;
-    z-index:150;
-    box-shadow:0 0 20px rgba(214,173,85,.18);
-}
-
-.console {
-    display:none;
-    position:fixed;
-    right:15px;
-    bottom:145px;
-    width:min(330px,calc(100% - 30px));
-    background:#101010;
-    border:1px solid var(--gold);
-    border-radius:12px;
-    padding:18px;
-    z-index:150;
-    box-shadow:0 10px 40px #000;
-}
-
-.console.open {display:block}
-
-.console-header {
-    display:flex;
-    justify-content:space-between;
-    color:var(--gold);
-    font-size:12px;
-    margin-bottom:12px;
-}
-
-.console-header button {color:var(--muted);background:none;border:none}
-
-.console-output {
-    min-height:90px;
-    max-height:150px;
-    overflow-y:auto;
-    color:#b9b9b9;
-    font-size:11px;
-    line-height:1.7;
-    white-space:pre-wrap;
-    margin-bottom:12px;
-}
-
-.console-input {display:flex;gap:6px}
-
-.console-input input {
-    min-width:0;
-    flex:1;
-    background:#080808;
-    border:1px solid #333;
-    color:white;
-    padding:10px;
-    border-radius:5px;
-    outline:none;
-}
-
-.console-input button {
-    background:var(--gold);
-    color:#111;
-    border:none;
-    padding:0 13px;
-    border-radius:5px;
-    font-weight:bold;
-}
-
-.bottom-nav {
-    position:fixed;
-    bottom:0;
-    left:0;
-    width:100%;
-    display:flex;
-    justify-content:space-around;
-    background:rgba(9,9,9,.96);
-    border-top:1px solid var(--border);
-    padding:12px 4px;
-    z-index:120;
-    backdrop-filter:blur(12px);
-}
-
-.bottom-nav a {
-    color:var(--muted);
-    font-size:9px;
-    text-align:center;
-    letter-spacing:.5px;
-}
-
-.bottom-nav a span {
-    display:block;
-    font-size:17px;
-    margin-bottom:5px;
-}
-
-.bottom-nav a.active {color:var(--gold)}
-
-footer {
-    text-align:center;
-    padding:30px 10px 15px;
-    color:#625d54;
-    font-size:9px;
-    letter-spacing:1px;
-}
-
-@media(min-width:700px) {
-    main {padding-top:35px}
-    .environments {grid-template-columns:repeat(3,1fr)}
-    .hero {padding-top:65px}
-}
-
-@media(max-width:380px) {
-    .brand-name {font-size:12px}
-    .status {font-size:8px}
-    .panel {padding:15px 12px}
-    .panel h3 {font-size:11px}
-    .bottom-nav a {font-size:8px}
-}
-</style></head><body><header>
-    <div class="brand">
-        <div class="brand-icon">♛</div>
-        <div>
-            <div class="brand-name">CAESAR COMMAND</div>
-            <div class="brand-sub">THE EMPIRE OF BUILDERS</div>
-        </div>
-    </div><div class="status">SYSTEM ONLINE</div>
-
-</header><main><section class="hero">
-    <div class="eyebrow">WELCOME TO THE COMMAND</div><h1>THE EMPIRE OF <span>BUILDERS.</span></h1>
-
-<p class="hero-description">
-    One vision. Endless possibilities.
-    A command centre for thinkers, creators,
-    innovators and people determined to build something extraordinary.
-</p>
-
-<div class="core">
-    <div class="core-letter">C</div>
-</div>
-
-<a href="ai.html" class="primary-button">
-    ACTIVATE CAESAR AI →
+</style></head><body>
+<main><header class="top">
+<a class="brand" href="index.html">
+CAESAR COMMAND
+<small>THE EMPIRE OF BUILDERS</small>
 </a>
+<a class="back" href="index.html">← COMMAND</a>
+</header><section class="hero">
+<div class="eyebrow">COMMUNITY NETWORK / 001</div>
+<h1>THE LEGION</h1><p class="muted">
+An assembly of builders, thinkers, innovators and creators.
+Ideas are welcome. Execution earns respect. Together, we build.
+</p><span class="tag">BUILD TOGETHER</span>
+<span class="tag">SHARE KNOWLEDGE</span>
+<span class="tag">CREATE VALUE</span>
 
-</section><section>
-    <div class="section-heading">
-        <h2>COMMAND OVERVIEW</h2>
-        <span>LIVE DASHBOARD</span>
-    </div><div class="stats">
-    <div class="stat-card">
-        <div class="stat-number">06</div>
-        <div class="stat-label">ENVIRONMENTS</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-number" id="clock">--:--</div>
-        <div class="stat-label">LOCAL TIME</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-number" id="connection">--</div>
-        <div class="stat-label">NETWORK</div>
-    </div>
+<div class="stats">
+<div class="stat-card">
+<div class="stat" id="projectCount">0</div>
+<div class="stat-label">PROJECTS</div>
 </div>
-
-</section><section>
-    <div class="section-heading">
-        <h2>IMPERIAL ENVIRONMENTS</h2>
-        <span>EXPLORE THE EMPIRE</span>
-    </div><div class="environments">
-
-    <a href="ai.html" class="panel featured">
-        <div class="panel-icon">◈</div>
-        <h3>CAESAR AI</h3>
-        <p>Your intelligent assistant for thinking, planning, creating and solving problems.</p>
-        <span class="panel-action">ENTER INTELLIGENCE →</span>
-    </a>
-
-    <a href="legion.html" class="panel">
-        <div class="panel-icon">⚔</div>
-        <h3>THE LEGION</h3>
-        <p>A place for builders to showcase projects, discover skills and connect.</p>
-        <span class="panel-action">ENTER THE LEGION →</span>
-    </a>
-
-    <a href="discover.html" class="panel">
-        <div class="panel-icon">◎</div>
-        <h3>DISCOVERY</h3>
-        <p>Explore opportunities, business concepts, resources and new possibilities.</p>
-        <span class="panel-action">EXPLORE DISCOVERY →</span>
-    </a>
-
-    <a href="academy.html" class="panel">
-        <div class="panel-icon">⌘</div>
-        <h3>CAESAR ACADEMY</h3>
-        <p>Learn practical skills, develop your knowledge and become a better builder.</p>
-        <span class="panel-action">ENTER THE ACADEMY →</span>
-    </a>
-
-    <a href="projects.html" class="panel">
-        <div class="panel-icon">✧</div>
-        <h3>PROJECT FORGE</h3>
-        <p>Transform ideas into structured projects, milestones and real progress.</p>
-        <span class="panel-action">ENTER PROJECT FORGE →</span>
-    </a>
-
-    <a href="blueprint.html" class="panel blueprint">
-        <div class="panel-icon">♛</div>
-        <h3>IMPERIAL BLUEPRINT</h3>
-        <p>Discover the mission, principles, ecosystem and long-term vision behind CAESAR COMMAND.</p>
-        <span class="panel-action">EXPLORE THE BLUEPRINT →</span>
-    </a>
-
+<div class="stat-card">
+<div class="stat" id="skillCount">0</div>
+<div class="stat-label">SKILLS</div>
 </div>
-
-</section><section class="motto">
-    <h2>POWER IS NOT GIVEN.<br>IT IS CLAIMED.</h2>
-    <p>ONE EMPIRE. ONE VISION. ONE LEGION.</p>
-</section><section class="workspace">
-    <h3>PERSONAL COMMAND NOTES</h3>
-    <textarea id="notes" placeholder="Write down your ideas, plans and important thoughts..."></textarea>
-    <button onclick="saveNotes()">SAVE NOTES</button>
-    <button onclick="clearNotes()">CLEAR NOTES</button>
-    <div id="noteStatus" style="color:#7ee5a1;font-size:10px;margin-top:10px;"></div>
-</section><footer>
-    CAESAR COMMAND SYSTEM<br><br>
-    THINK. CREATE. EXECUTE.
-</footer></main><button class="console-button" onclick="toggleConsole()" aria-label="Open command console">⌘</button>
-
-<div class="console" id="console">
-    <div class="console-header">
-        <span>CAESAR COMMAND CONSOLE</span>
-        <button onclick="toggleConsole()">✕</button>
-    </div><div class="console-output" id="consoleOutput">CAESAR SYSTEM READY.
-
-Type HELP to see available commands.</div>
-
-<div class="console-input">
-    <input id="commandInput" placeholder="Enter command..." onkeydown="if(event.key==='Enter') runCommand()">
-    <button onclick="runCommand()">GO</button>
+<div class="stat-card">
+<div class="stat" id="profileCount">0</div>
+<div class="stat-label">PROFILES</div>
 </div>
+</div><div class="grid"><div class="card">
+<h2>Builder Profiles</h2>
+<p class="muted">Introduce yourself and the skills you bring to the Legion.</p>
+<a class="back" href="#profiles">Create profile ↓</a>
+</div><div class="card">
+<h2>Project Showcase</h2>
+<p class="muted">Present your ideas, experiments and creations.</p>
+<a class="back" href="#projects">Explore projects ↓</a>
+</div><div class="card">
+<h2>Find Your Allies</h2>
+<p class="muted">Discover skills people offer and identify what projects need.</p>
+<a class="back" href="#collaboration">Explore collaboration ↓</a>
+</div></div>
+</section><h2 class="section" id="profiles">01 / Builder Identity</h2><section class="card">
+<h2>Create Your Builder Profile</h2>
+<p class="muted">Tell the Legion who you are and what you can contribute.</p><input class="field" id="profileName" placeholder="Your builder name"><input class="field" id="profileRole" placeholder="Your role (e.g. Developer, Designer, Entrepreneur)"><textarea class="field" id="profileBio" placeholder="Introduce yourself and describe what you are working towards..."></textarea><input class="field" id="profileSkills" placeholder="Your skills (separate with commas)"><button class="action" onclick="addProfile()">Register Profile</button>
 
-</div><nav class="bottom-nav">
-    <a href="index.html" class="active"><span>⌂</span>COMMAND</a>
-    <a href="ai.html"><span>◈</span>AI</a>
-    <a href="legion.html"><span>⚔</span>LEGION</a>
-    <a href="discover.html"><span>◎</span>DISCOVER</a>
-    <a href="academy.html"><span>⌘</span>ACADEMY</a>
-    <a href="blueprint.html"><span>♛</span>PLAN</a>
-</nav><script>
+<div id="profilesList"></div>
+</section><h2 class="section" id="projects">02 / Project Showcase</h2><section class="card">
+<h2>Transmit a Project</h2><p class="muted">
+Show the Legion what you are building. Explain the idea and the skills involved.
+</p><input class="field" id="projectName" placeholder="Project name"><textarea class="field" id="projectDescription" placeholder="What are you building? What problem does it solve?"></textarea><input class="field" id="projectCategory" placeholder="Category / skills involved"><input class="field" id="projectCreator" placeholder="Builder or creator name"><button class="action" onclick="addProject()">Publish Project</button>
 
-/* LOCAL CLOCK */
-function updateClock() {
-    const now = new Date();
+<h3>Project Transmissions</h3><input class="field" id="projectSearch" placeholder="Search projects..." oninput="renderProjects()"><div id="projectsList"></div>
+</section><h2 class="section" id="collaboration">03 / Collaboration Signals</h2><section class="card"><h2>Connect Skills With Needs</h2><p class="muted">
+Tell the Legion what you can offer or what you need help with.
+</p><input class="field" id="skillName" placeholder="Skill name"><select class="field" id="skillType">
+<option value="OFFERING">I CAN OFFER THIS SKILL</option>
+<option value="NEEDED">I NEED THIS SKILL</option>
+</select><input class="field" id="skillPerson" placeholder="Your builder name"><textarea class="field" id="skillDetails" placeholder="Add details about your experience or what you need..."></textarea><button class="action" onclick="addSkill()">Transmit Skill Signal</button>
 
-    document.getElementById("clock").textContent =
-        now.toLocaleTimeString([], {
-            hour:"2-digit",
-            minute:"2-digit"
-        });
+<h3>Active Signals</h3><div id="skillsList"></div></section><h2 class="section">04 / Legion Charter</h2><section class="card">
+<h2>The Code of Builders</h2><div class="item">
+<b>I. Respect the Work</b>
+<div class="muted">Respect effort, creativity and the time invested in building.</div>
+</div><div class="item">
+<b>II. Share Knowledge</b>
+<div class="muted">Teach what you know. Learn what you don't.</div>
+</div><div class="item">
+<b>III. Credit Contributors</b>
+<div class="muted">Give proper recognition to people whose work helps create something.</div>
+</div><div class="item">
+<b>IV. Build With Integrity</b>
+<div class="muted">No deception, fake achievements or exploitation of other members.</div>
+</div><div class="item">
+<b>V. Demonstrate Through Action</b>
+<div class="muted">Ideas matter. Consistent execution gives them life.</div>
+</div>
+</section><h2 class="section">05 / Legion Data</h2><section class="card">
+<h2>Preserve Your Records</h2><p class="muted">
+Export your locally stored Legion profiles, projects and collaboration signals as a JSON backup.
+</p><button class="action" onclick="exportData()">Export Legion Backup</button>
+
+<p class="small-note">
+Your entries are currently stored on this device. They are not automatically visible to other members or synced across devices.
+</p>
+</section><footer class="footer">
+ONE EMPIRE · ONE VISION · ONE LEGION
+<br><br>
+POWER IS NOT GIVEN. IT IS CLAIMED.
+</footer></main><script>
+const KEYS={
+profiles:"caesar-legion-profiles",
+projects:"caesar-legion-projects",
+skills:"caesar-legion-skills"
+};
+
+function getData(key){
+try{
+const data=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(data)?data:[];
+}catch(error){
+return [];
+}
 }
 
-updateClock();
-setInterval(updateClock,1000);
-
-
-/* NETWORK STATUS */
-function updateConnection() {
-    document.getElementById("connection").textContent =
-        navigator.onLine ? "ONLINE" : "OFFLINE";
+function saveData(key,data){
+try{
+localStorage.setItem(key,JSON.stringify(data));
+return true;
+}catch(error){
+alert("Storage unavailable. Please check your device storage.");
+return false;
+}
 }
 
-window.addEventListener("online",updateConnection);
-window.addEventListener("offline",updateConnection);
-updateConnection();
-
-
-/* PERSONAL NOTES */
-const notesBox = document.getElementById("notes");
-
-notesBox.value =
-    localStorage.getItem("caesar_personal_notes") || "";
-
-function saveNotes() {
-    try {
-        localStorage.setItem(
-            "caesar_personal_notes",
-            notesBox.value
-        );
-
-        document.getElementById("noteStatus").textContent =
-            "NOTES SAVED ON THIS DEVICE.";
-    } catch(error) {
-        document.getElementById("noteStatus").textContent =
-            "UNABLE TO SAVE NOTES.";
-    }
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[char]));
 }
 
-function clearNotes() {
-    if (!confirm("Clear all your saved notes?")) return;
-
-    notesBox.value = "";
-    localStorage.removeItem("caesar_personal_notes");
-
-    document.getElementById("noteStatus").textContent =
-        "NOTES CLEARED.";
+function makeId(){
+return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 }
 
+function addProfile(){
+const name=document.getElementById("profileName").value.trim();
+const role=document.getElementById("profileRole").value.trim();
+const bio=document.getElementById("profileBio").value.trim();
+const skills=document.getElementById("profileSkills").value.trim();
 
-/* COMMAND CONSOLE */
-function toggleConsole() {
-    document.getElementById("console").classList.toggle("open");
+if(!name){
+alert("Enter your builder name.");
+return;
 }
 
-function consoleWrite(message) {
-    const output = document.getElementById("consoleOutput");
-    output.textContent += "\n\n> " + message;
-    output.scrollTop = output.scrollHeight;
+const profiles=getData(KEYS.profiles);
+
+profiles.unshift({
+id:makeId(),
+name,
+role,
+bio,
+skills,
+date:new Date().toLocaleDateString()
+});
+
+if(saveData(KEYS.profiles,profiles)){
+["profileName","profileRole","profileBio","profileSkills"].forEach(id=>{
+document.getElementById(id).value="";
+});
+renderAll();
+}
 }
 
-function runCommand() {
-    const input = document.getElementById("commandInput");
-    const command = input.value.trim().toLowerCase();
+function addProject(){
+const name=document.getElementById("projectName").value.trim();
+const description=document.getElementById("projectDescription").value.trim();
+const category=document.getElementById("projectCategory").value.trim();
+const creator=document.getElementById("projectCreator").value.trim();
 
-    if (!command) return;
-
-    consoleWrite(command.toUpperCase());
-    input.value = "";
-
-    switch(command) {
-
-        case "help":
-            consoleWrite(
-                "AVAILABLE COMMANDS:\n" +
-                "HOME - Open dashboard\n" +
-                "AI - Open Caesar AI\n" +
-                "LEGION - Open The Legion\n" +
-                "DISCOVER - Open Discovery\n" +
-                "ACADEMY - Open Academy\n" +
-                "PROJECTS - Open Project Forge\n" +
-                "BLUEPRINT - Open Imperial Blueprint\n" +
-                "TIME - Display local time\n" +
-                "STATUS - Check network status\n" +
-                "NOTES - Open personal notes\n" +
-                "CLEAR - Clear console"
-            );
-            break;
-
-        case "home":
-            window.location.href = "index.html";
-            break;
-
-        case "ai":
-            window.location.href = "ai.html";
-            break;
-
-        case "legion":
-            window.location.href = "legion.html";
-            break;
-
-        case "discover":
-        case "discovery":
-            window.location.href = "discover.html";
-            break;
-
-        case "academy":
-            window.location.href = "academy.html";
-            break;
-
-        case "projects":
-        case "forge":
-            window.location.href = "projects.html";
-            break;
-
-        case "blueprint":
-        case "plan":
-            window.location.href = "blueprint.html";
-            break;
-
-        case "time":
-            consoleWrite(new Date().toLocaleString());
-            break;
-
-        case "status":
-            consoleWrite(
-                navigator.onLine ?
-                "NETWORK CONNECTION AVAILABLE." :
-                "DEVICE IS CURRENTLY OFFLINE."
-            );
-            break;
-
-        case "notes":
-            document.querySelector(".workspace").scrollIntoView({
-                behavior:"smooth"
-            });
-            toggleConsole();
-            break;
-
-        case "clear":
-            document.getElementById("consoleOutput").textContent =
-                "CAESAR SYSTEM READY.";
-            break;
-
-        default:
-            consoleWrite("COMMAND NOT RECOGNISED. TYPE HELP.");
-    }
+if(!name){
+alert("Enter a project name.");
+return;
 }
 
+const projects=getData(KEYS.projects);
 
-/* SERVICE WORKER */
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load",() => {
-        navigator.serviceWorker.register("./sw.js")
-            .catch(error => {
-                console.log("Service worker registration failed:",error);
-            });
-    });
+projects.unshift({
+id:makeId(),
+name,
+description,
+category,
+creator,
+date:new Date().toLocaleDateString()
+});
+
+if(saveData(KEYS.projects,projects)){
+["projectName","projectDescription","projectCategory","projectCreator"].forEach(id=>{
+document.getElementById(id).value="";
+});
+renderAll();
+}
 }
 
+function addSkill(){
+const name=document.getElementById("skillName").value.trim();
+const type=document.getElementById("skillType").value;
+const person=document.getElementById("skillPerson").value.trim();
+const details=document.getElementById("skillDetails").value.trim();
+
+if(!name){
+alert("Enter a skill.");
+return;
+}
+
+const skills=getData(KEYS.skills);
+
+skills.unshift({
+id:makeId(),
+name,
+type,
+person,
+details,
+date:new Date().toLocaleDateString()
+});
+
+if(saveData(KEYS.skills,skills)){
+["skillName","skillPerson","skillDetails"].forEach(id=>{
+document.getElementById(id).value="";
+});
+renderAll();
+}
+}
+
+function deleteEntry(key,id){
+if(!confirm("Remove this entry from this device?"))return;
+
+const data=getData(key).filter(item=>item.id!==id);
+
+if(saveData(key,data))renderAll();
+}
+
+function renderProfiles(){
+const profiles=getData(KEYS.profiles);
+const target=document.getElementById("profilesList");
+
+target.innerHTML=profiles.map(profile=>`
+<div class="item">
+<b>${escapeHTML(profile.name)}</b>
+<div class="tag">${escapeHTML(profile.role||"BUILDER")}</div>
+<p class="muted">${escapeHTML(profile.bio||"No introduction added.")}</p>
+<p class="small-note">SKILLS: ${escapeHTML(profile.skills||"Not specified")}</p>
+<p class="small-note">REGISTERED: ${escapeHTML(profile.date)}</p>
+<div class="item-actions">
+<button class="delete" onclick="deleteEntry('${KEYS.profiles}','${profile.id}')">DELETE PROFILE</button>
+</div>
+</div>
+`).join("")||'<div class="empty">No builder profiles yet. Introduce yourself to the Legion.</div>';
+}
+
+function renderProjects(){
+const projects=getData(KEYS.projects);
+const target=document.getElementById("projectsList");
+const query=document.getElementById("projectSearch").value.toLowerCase().trim();
+
+const filtered=projects.filter(project=>
+[project.name,project.description,project.category,project.creator]
+.join(" ").toLowerCase().includes(query)
+);
+
+target.innerHTML=filtered.map(project=>`
+<div class="item">
+<b>${escapeHTML(project.name)}</b>
+<div class="muted">${escapeHTML(project.description||"No description provided.")}</div>
+<div>
+<span class="tag">${escapeHTML(project.category||"GENERAL")}</span>
+<span class="tag">${escapeHTML(project.creator||"UNKNOWN BUILDER")}</span>
+</div>
+<p class="small-note">TRANSMITTED: ${escapeHTML(project.date)}</p>
+<button class="delete" onclick="deleteEntry('${KEYS.projects}','${project.id}')">DELETE PROJECT</button>
+</div>
+`).join("")||'<div class="empty">No matching project transmissions found.</div>';
+}
+
+function renderSkills(){
+const skills=getData(KEYS.skills);
+const target=document.getElementById("skillsList");
+
+target.innerHTML=skills.map(skill=>`
+<div class="item">
+<b>${escapeHTML(skill.name)}</b>
+<div class="tag">${escapeHTML(skill.type)}</div>
+<div class="muted">${escapeHTML(skill.details||"No additional details.")}</div>
+<p class="small-note">BUILDER: ${escapeHTML(skill.person||"NOT SPECIFIED")}</p>
+<button class="delete" onclick="deleteEntry('${KEYS.skills}','${skill.id}')">DELETE SIGNAL</button>
+</div>
+`).join("")||'<div class="empty">No collaboration signals yet.</div>';
+}
+
+function renderStats(){
+document.getElementById("projectCount").textContent=getData(KEYS.projects).length;
+document.getElementById("skillCount").textContent=getData(KEYS.skills).length;
+document.getElementById("profileCount").textContent=getData(KEYS.profiles).length;
+}
+
+function renderAll(){
+renderProfiles();
+renderProjects();
+renderSkills();
+renderStats();
+}
+
+function exportData(){
+const backup={
+platform:"CAESAR COMMAND",
+section:"THE LEGION",
+exportedAt:new Date().toISOString(),
+profiles:getData(KEYS.profiles),
+projects:getData(KEYS.projects),
+skills:getData(KEYS.skills)
+};
+
+const blob=new Blob(
+[JSON.stringify(backup,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+
+link.href=url;
+link.download="caesar-legion-backup.json";
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+URL.revokeObjectURL(url);
+}
+
+renderAll();
 </script></body>
 </html>
