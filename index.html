@@ -275,6 +275,7 @@ main {
     transition: .25s;
     position: relative;
     overflow: hidden;
+    display: block;
 }
 
 .panel:hover {
@@ -314,10 +315,6 @@ main {
 
 .panel.featured .panel-icon {
     color: var(--blue);
-}
-
-.panel.coming {
-    opacity: .8;
 }
 
 .motto {
@@ -638,14 +635,14 @@ footer {
                 <span class="panel-action">ENTER THE ACADEMY →</span>
             </a>
 
-            <div class="panel coming">
+            <a href="projects.html" class="panel">
                 <div class="panel-icon">✧</div>
                 <h3>PROJECT FORGE</h3>
                 <p>Transform ideas into structured projects, milestones and real progress.</p>
-                <span class="panel-action">UNDER CONSTRUCTION</span>
-            </div>
+                <span class="panel-action">ENTER PROJECT FORGE →</span>
+            </a>
 
-            <div class="panel coming">
+            <div class="panel">
                 <div class="panel-icon">⬡</div>
                 <h3>IMPERIAL FUTURE</h3>
                 <p>A growing ecosystem of tools, intelligence and opportunities.</p>
@@ -703,6 +700,7 @@ Type HELP to see available commands.
 </nav>
 
 <script>
+
 /* LOCAL CLOCK */
 function updateClock() {
     const now = new Date();
@@ -776,7 +774,6 @@ function runCommand() {
     if (!command) return;
 
     consoleWrite(command.toUpperCase());
-
     input.value = "";
 
     switch (command) {
@@ -789,6 +786,7 @@ function runCommand() {
                 "LEGION - Open The Legion\n" +
                 "DISCOVER - Open Discovery\n" +
                 "ACADEMY - Open Academy\n" +
+                "PROJECTS - Open Project Forge\n" +
                 "TIME - Display local time\n" +
                 "STATUS - Check network status\n" +
                 "NOTES - Open personal notes\n" +
@@ -817,6 +815,11 @@ function runCommand() {
             window.location.href = "academy.html";
             break;
 
+        case "projects":
+        case "forge":
+            window.location.href = "projects.html";
+            break;
+
         case "time":
             consoleWrite(new Date().toLocaleString());
             break;
@@ -842,9 +845,7 @@ function runCommand() {
             break;
 
         default:
-            consoleWrite(
-                "COMMAND NOT RECOGNISED. TYPE HELP."
-            );
+            consoleWrite("COMMAND NOT RECOGNISED. TYPE HELP.");
     }
 }
 
@@ -858,6 +859,7 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+
 </script>
 
 </body>
