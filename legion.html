@@ -1,48 +1,46 @@
-<!doctype html>
-
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090c">
 <title>THE LEGION | CAESAR COMMAND</title><style>
 :root{
 --bg:#08090c;
+--panel:#151820;
 --gold:#e0b65f;
---gold2:#f2d48c;
+--bright:#f5d994;
 --red:#8d1d2c;
 --muted:#a5a6ad;
 --line:#594522;
---panel:#15171e;
 }
 
 *{box-sizing:border-box}
 
 body{
 margin:0;
+padding:16px;
 background:
-radial-gradient(circle at 80% 0,#30121a,transparent 32%),
-radial-gradient(circle at 0 50%,#17120b,transparent 30%),
+radial-gradient(ellipse at top right,#35131b,transparent 38%),
+radial-gradient(ellipse at bottom left,#21180d,transparent 35%),
 var(--bg);
 color:#f4f0e8;
 font:15px/1.6 Arial,sans-serif;
-padding:18px;
 }
 
 main{max-width:1050px;margin:auto}
 
-.top{
+header{
 display:flex;
 justify-content:space-between;
 align-items:center;
+gap:12px;
+padding:15px 0;
 border-bottom:1px solid var(--line);
-padding:10px 0 18px;
-gap:10px;
 }
 
 .brand{
 color:var(--gold);
-font:bold 19px Georgia;
+font: bold 19px Georgia;
 letter-spacing:3px;
 text-decoration:none;
 }
@@ -54,491 +52,481 @@ font:10px Arial;
 letter-spacing:3px;
 }
 
-.back,.ghost{
+button,a{cursor:pointer}
+
+.back,.secondary{
+display:inline-block;
+padding:10px 14px;
 border:1px solid var(--line);
+border-radius:8px;
 background:#171920;
 color:var(--gold);
-border-radius:9px;
-padding:9px 13px;
 text-decoration:none;
-cursor:pointer;
 }
 
-.hero{padding:45px 0 22px}
+.hero{
+padding:55px 0 30px;
+}
 
 .eyebrow{
-font-size:11px;
-letter-spacing:3px;
 color:var(--gold);
+font-size:11px;
+letter-spacing:4px;
 }
 
 h1{
-font:clamp(38px,7vw,65px) Georgia;
-color:var(--gold2);
-margin:12px 0;
-letter-spacing:2px;
+font:clamp(40px,8vw,70px) Georgia;
+color:var(--bright);
+letter-spacing:3px;
+margin:10px 0;
 }
 
-h2,h3{font-family:Georgia;color:var(--gold2)}
+h2,h3{font-family:Georgia;color:var(--bright)}
 
 .muted{color:var(--muted)}
+
+.tag{
+display:inline-block;
+padding:4px 10px;
+margin:4px;
+border:1px solid var(--line);
+border-radius:30px;
+color:var(--gold);
+font-size:11px;
+}
 
 .grid{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:14px;
-margin:22px 0;
+margin:25px 0;
 }
 
-.card{
-background:linear-gradient(145deg,#1b1d25,#101116);
+.panel{
+padding:20px;
+margin:15px 0;
 border:1px solid var(--line);
-border-radius:15px;
-padding:19px;
-margin:14px 0;
-box-shadow:0 10px 30px #0005;
+border-radius:14px;
+background:linear-gradient(145deg,#1b1e27,#101116);
 }
 
-.card h2{margin-top:0}
+.panel h2{margin-top:0}
 
-.action{
-background:linear-gradient(120deg,#a8792d,#e9cb7e);
-color:#17120a;
-border:0;
-border-radius:8px;
-padding:11px 16px;
-font-weight:bold;
-cursor:pointer;
+.section-title{
+margin-top:40px;
+padding-bottom:12px;
+border-bottom:1px solid #ffffff20;
+font:26px Georgia;
+color:var(--bright);
 }
-
-.action:hover{filter:brightness(1.1)}
 
 .field{
 width:100%;
-padding:12px;
-margin:6px 0;
+padding:13px;
+margin:7px 0;
+border:1px solid #41434b;
+border-radius:8px;
 background:#090b10;
 color:white;
-border:1px solid #42434b;
-border-radius:8px;
 font:inherit;
 }
 
-textarea.field{min-height:100px;resize:vertical}
-
-.tag{
-display:inline-block;
-border:1px solid var(--line);
-border-radius:20px;
-padding:3px 10px;
-color:var(--gold);
-font-size:11px;
-margin:3px;
+textarea.field{
+min-height:100px;
+resize:vertical;
 }
 
-.section{
-font:26px Georgia;
-color:var(--gold2);
-margin-top:38px;
-border-bottom:1px solid #ffffff15;
-padding-bottom:10px;
+.primary{
+padding:12px 17px;
+border:0;
+border-radius:8px;
+background:linear-gradient(120deg,#a8792d,#f0d184);
+color:#17120a;
+font-weight:bold;
 }
 
-.item{
-border-top:1px solid #ffffff18;
-padding:15px 0;
+.primary:hover{filter:brightness(1.12)}
+
+.record{
+padding:16px 0;
+border-bottom:1px solid #ffffff18;
 overflow-wrap:anywhere;
 }
 
-.item:first-child{border-top:0}
+.record:last-child{border-bottom:0}
 
-.item b{color:#f2d48c}
+.record strong{color:var(--bright)}
 
-.item-actions{margin-top:10px}
+.record p{margin:5px 0}
 
-.delete{
-background:#271318;
+.remove{
+padding:7px 10px;
 border:1px solid #702a36;
-color:#e8a1a9;
-padding:6px 10px;
 border-radius:7px;
-cursor:pointer;
+background:#271318;
+color:#e8a1a9;
 font-size:11px;
-}
-
-.empty{
-color:#777;
-padding:15px 0;
-font-size:13px;
-}
-
-.stat{
-font:28px Georgia;
-color:var(--gold);
-}
-
-.stat-label{
-font-size:11px;
-color:var(--muted);
-letter-spacing:1px;
-}
-
-.stat-card{
-background:#111319;
-border:1px solid #594522;
-padding:15px;
-border-radius:12px;
-text-align:center;
 }
 
 .stats{
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin:20px 0;
+gap:12px;
+margin:22px 0;
+}
+
+.stat{
+padding:17px;
+text-align:center;
+background:#111319;
+border:1px solid var(--line);
+border-radius:12px;
+}
+
+.stat strong{
+display:block;
+font:30px Georgia;
+color:var(--gold);
+}
+
+.stat span{
+font-size:10px;
+letter-spacing:2px;
+color:var(--muted);
+}
+
+.empty{
+padding:15px 0;
+color:#777;
 }
 
 .footer{
-text-align:center;
-color:#777;
-border-top:1px solid var(--line);
-padding:25px 10px;
 margin-top:40px;
+padding:25px 10px;
+text-align:center;
+border-top:1px solid var(--line);
+color:#777;
 font-size:10px;
 letter-spacing:2px;
 }
 
-.small-note{font-size:12px;color:#888}
-
 @media(max-width:700px){
 .grid{grid-template-columns:1fr}
-.stats{grid-template-columns:repeat(3,1fr)}
-body{padding:13px}
+body{padding:12px}
 }
 </style></head><body>
-<main><header class="top">
+<main><header>
 <a class="brand" href="index.html">
 CAESAR COMMAND
 <small>THE EMPIRE OF BUILDERS</small>
 </a>
 <a class="back" href="index.html">← COMMAND</a>
 </header><section class="hero">
-<div class="eyebrow">COMMUNITY NETWORK / 001</div>
+<div class="eyebrow">COMMUNITY INTELLIGENCE NETWORK</div>
 <h1>THE LEGION</h1><p class="muted">
-An assembly of builders, thinkers, innovators and creators.
-Ideas are welcome. Execution earns respect. Together, we build.
-</p><span class="tag">BUILD TOGETHER</span>
-<span class="tag">SHARE KNOWLEDGE</span>
-<span class="tag">CREATE VALUE</span>
+An alliance of minds with a common direction.
+We connect ideas, skills, ambition and execution.
+The future belongs to those who build it.
+</p><span class="tag">THINK</span>
+<span class="tag">CREATE</span>
+<span class="tag">EXECUTE</span>
 
 <div class="stats">
-<div class="stat-card">
-<div class="stat" id="projectCount">0</div>
-<div class="stat-label">PROJECTS</div>
+<div class="stat">
+<strong id="totalProfiles">0</strong>
+<span>BUILDERS</span>
 </div>
-<div class="stat-card">
-<div class="stat" id="skillCount">0</div>
-<div class="stat-label">SKILLS</div>
+<div class="stat">
+<strong id="totalProjects">0</strong>
+<span>PROJECTS</span>
 </div>
-<div class="stat-card">
-<div class="stat" id="profileCount">0</div>
-<div class="stat-label">PROFILES</div>
+<div class="stat">
+<strong id="totalSignals">0</strong>
+<span>SKILL SIGNALS</span>
 </div>
-</div><div class="grid"><div class="card">
-<h2>Builder Profiles</h2>
-<p class="muted">Introduce yourself and the skills you bring to the Legion.</p>
-<a class="back" href="#profiles">Create profile ↓</a>
-</div><div class="card">
-<h2>Project Showcase</h2>
-<p class="muted">Present your ideas, experiments and creations.</p>
-<a class="back" href="#projects">Explore projects ↓</a>
-</div><div class="card">
-<h2>Find Your Allies</h2>
-<p class="muted">Discover skills people offer and identify what projects need.</p>
-<a class="back" href="#collaboration">Explore collaboration ↓</a>
-</div></div>
-</section><h2 class="section" id="profiles">01 / Builder Identity</h2><section class="card">
-<h2>Create Your Builder Profile</h2>
-<p class="muted">Tell the Legion who you are and what you can contribute.</p><input class="field" id="profileName" placeholder="Your builder name"><input class="field" id="profileRole" placeholder="Your role (e.g. Developer, Designer, Entrepreneur)"><textarea class="field" id="profileBio" placeholder="Introduce yourself and describe what you are working towards..."></textarea><input class="field" id="profileSkills" placeholder="Your skills (separate with commas)"><button class="action" onclick="addProfile()">Register Profile</button>
-
-<div id="profilesList"></div>
-</section><h2 class="section" id="projects">02 / Project Showcase</h2><section class="card">
-<h2>Transmit a Project</h2><p class="muted">
-Show the Legion what you are building. Explain the idea and the skills involved.
-</p><input class="field" id="projectName" placeholder="Project name"><textarea class="field" id="projectDescription" placeholder="What are you building? What problem does it solve?"></textarea><input class="field" id="projectCategory" placeholder="Category / skills involved"><input class="field" id="projectCreator" placeholder="Builder or creator name"><button class="action" onclick="addProject()">Publish Project</button>
-
-<h3>Project Transmissions</h3><input class="field" id="projectSearch" placeholder="Search projects..." oninput="renderProjects()"><div id="projectsList"></div>
-</section><h2 class="section" id="collaboration">03 / Collaboration Signals</h2><section class="card"><h2>Connect Skills With Needs</h2><p class="muted">
-Tell the Legion what you can offer or what you need help with.
-</p><input class="field" id="skillName" placeholder="Skill name"><select class="field" id="skillType">
-<option value="OFFERING">I CAN OFFER THIS SKILL</option>
-<option value="NEEDED">I NEED THIS SKILL</option>
-</select><input class="field" id="skillPerson" placeholder="Your builder name"><textarea class="field" id="skillDetails" placeholder="Add details about your experience or what you need..."></textarea><button class="action" onclick="addSkill()">Transmit Skill Signal</button>
-
-<h3>Active Signals</h3><div id="skillsList"></div></section><h2 class="section">04 / Legion Charter</h2><section class="card">
-<h2>The Code of Builders</h2><div class="item">
-<b>I. Respect the Work</b>
-<div class="muted">Respect effort, creativity and the time invested in building.</div>
-</div><div class="item">
-<b>II. Share Knowledge</b>
-<div class="muted">Teach what you know. Learn what you don't.</div>
-</div><div class="item">
-<b>III. Credit Contributors</b>
-<div class="muted">Give proper recognition to people whose work helps create something.</div>
-</div><div class="item">
-<b>IV. Build With Integrity</b>
-<div class="muted">No deception, fake achievements or exploitation of other members.</div>
-</div><div class="item">
-<b>V. Demonstrate Through Action</b>
-<div class="muted">Ideas matter. Consistent execution gives them life.</div>
+</div><div class="grid">
+<div class="panel">
+<h2>Builder Registry</h2>
+<p class="muted">Introduce yourself and record the skills you bring.</p>
+<a class="secondary" href="#registry">Enter Registry</a>
+</div><div class="panel">
+<h2>Project Archives</h2>
+<p class="muted">Document your projects and give your ideas a place to grow.</p>
+<a class="secondary" href="#archives">Open Archives</a>
+</div><div class="panel">
+<h2>Alliance Network</h2>
+<p class="muted">Identify people with skills that complement your work.</p>
+<a class="secondary" href="#alliance">Find Skills</a>
 </div>
-</section><h2 class="section">05 / Legion Data</h2><section class="card">
-<h2>Preserve Your Records</h2><p class="muted">
-Export your locally stored Legion profiles, projects and collaboration signals as a JSON backup.
-</p><button class="action" onclick="exportData()">Export Legion Backup</button>
+</div>
+</section><h2 class="section-title" id="registry">01 — BUILDER REGISTRY</h2><section class="panel">
+<h2>Register Your Identity</h2>
+<p class="muted">Create a local builder profile.</p><input class="field" id="builderName" placeholder="Builder name"><input class="field" id="builderRole" placeholder="Your role or profession"><textarea class="field" id="builderAbout" placeholder="Tell us about yourself and your ambitions"></textarea><input class="field" id="builderSkills" placeholder="Skills separated by commas"><button class="primary" onclick="registerBuilder()">Register Builder</button>
 
-<p class="small-note">
-Your entries are currently stored on this device. They are not automatically visible to other members or synced across devices.
+<div id="builderList"></div>
+</section><h2 class="section-title" id="archives">02 — PROJECT ARCHIVES</h2><section class="panel">
+<h2>Submit a Creation</h2><input class="field" id="creationName" placeholder="Project title"><textarea class="field" id="creationDescription" placeholder="Describe your project, its purpose and its vision"></textarea><input class="field" id="creationCategory" placeholder="Project category"><input class="field" id="creationOwner" placeholder="Creator name"><button class="primary" onclick="submitCreation()">Archive Project</button>
+
+<h3>Search the Archives</h3>
+<input class="field" id="archiveSearch" placeholder="Search by title, category or creator..." oninput="displayProjects()"><div id="projectList"></div>
+</section><h2 class="section-title" id="alliance">03 — ALLIANCE NETWORK</h2><section class="panel">
+<h2>Skill Exchange</h2><p class="muted">
+Offer a skill or announce a skill your project needs.
+</p><input class="field" id="signalName" placeholder="Skill or expertise"><select class="field" id="signalType">
+<option value="OFFERED">SKILL OFFERED</option>
+<option value="REQUIRED">SKILL REQUIRED</option>
+</select><input class="field" id="signalOwner" placeholder="Builder name"><textarea class="field" id="signalDescription" placeholder="Describe the skill or requirement"></textarea><button class="primary" onclick="createSignal()">Send Skill Signal</button>
+
+<div id="signalList"></div>
+</section><h2 class="section-title">04 — THE LEGION CODE</h2><section class="panel">
+<div class="record">
+<strong>01. DISCIPLINE</strong>
+<p class="muted">Ideas without execution remain possibilities.</p>
+</div><div class="record">
+<strong>02. KNOWLEDGE</strong>
+<p class="muted">Share what you learn. Keep improving.</p>
+</div><div class="record">
+<strong>03. INTEGRITY</strong>
+<p class="muted">Be honest about your work, abilities and intentions.</p>
+</div><div class="record">
+<strong>04. RECOGNITION</strong>
+<p class="muted">Give credit where it is deserved.</p>
+</div><div class="record">
+<strong>05. PROGRESS</strong>
+<p class="muted">Build something useful. Let results speak.</p>
+</div>
+</section><h2 class="section-title">05 — DATA ARCHIVE</h2><section class="panel">
+<h2>Export Your Records</h2>
+<p class="muted">
+Save your builder profiles, projects and skill signals as a backup file.
+</p>
+<button class="primary" onclick="backupLegion()">Export Records</button>
+<p class="muted" style="font-size:12px">
+Records are currently stored locally on this device. They are not shared with other users.
 </p>
 </section><footer class="footer">
 ONE EMPIRE · ONE VISION · ONE LEGION
 <br><br>
 POWER IS NOT GIVEN. IT IS CLAIMED.
 </footer></main><script>
-const KEYS={
-profiles:"caesar-legion-profiles",
+const STORE={
+builders:"caesar-legion-profiles",
 projects:"caesar-legion-projects",
-skills:"caesar-legion-skills"
+signals:"caesar-legion-skills"
 };
 
-function getData(key){
+function read(key){
 try{
-const data=JSON.parse(localStorage.getItem(key)||"[]");
-return Array.isArray(data)?data:[];
-}catch(error){
+const result=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(result)?result:[];
+}catch(e){
 return [];
 }
 }
 
-function saveData(key,data){
+function write(key,value){
 try{
-localStorage.setItem(key,JSON.stringify(data));
+localStorage.setItem(key,JSON.stringify(value));
 return true;
-}catch(error){
-alert("Storage unavailable. Please check your device storage.");
+}catch(e){
+alert("Unable to save. Check available device storage.");
 return false;
 }
 }
 
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
+function clean(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
 '"':"&quot;",
-"'":"&#039;"
-}[char]));
+"'":"&#39;"
+}[c]));
 }
 
-function makeId(){
+function uid(){
 return Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 }
 
-function addProfile(){
-const name=document.getElementById("profileName").value.trim();
-const role=document.getElementById("profileRole").value.trim();
-const bio=document.getElementById("profileBio").value.trim();
-const skills=document.getElementById("profileSkills").value.trim();
+function registerBuilder(){
+const name=document.getElementById("builderName").value.trim();
+const role=document.getElementById("builderRole").value.trim();
+const about=document.getElementById("builderAbout").value.trim();
+const skills=document.getElementById("builderSkills").value.trim();
 
 if(!name){
 alert("Enter your builder name.");
 return;
 }
 
-const profiles=getData(KEYS.profiles);
+const data=read(STORE.builders);
 
-profiles.unshift({
-id:makeId(),
-name,
-role,
-bio,
-skills,
+data.unshift({
+id:uid(),name,role,about,skills,
 date:new Date().toLocaleDateString()
 });
 
-if(saveData(KEYS.profiles,profiles)){
-["profileName","profileRole","profileBio","profileSkills"].forEach(id=>{
+if(write(STORE.builders,data)){
+["builderName","builderRole","builderAbout","builderSkills"].forEach(id=>{
 document.getElementById(id).value="";
 });
-renderAll();
+refresh();
 }
 }
 
-function addProject(){
-const name=document.getElementById("projectName").value.trim();
-const description=document.getElementById("projectDescription").value.trim();
-const category=document.getElementById("projectCategory").value.trim();
-const creator=document.getElementById("projectCreator").value.trim();
+function submitCreation(){
+const name=document.getElementById("creationName").value.trim();
 
 if(!name){
-alert("Enter a project name.");
+alert("Enter a project title.");
 return;
 }
 
-const projects=getData(KEYS.projects);
+const data=read(STORE.projects);
 
-projects.unshift({
-id:makeId(),
+data.unshift({
+id:uid(),
 name,
-description,
-category,
-creator,
+description:document.getElementById("creationDescription").value.trim(),
+category:document.getElementById("creationCategory").value.trim(),
+owner:document.getElementById("creationOwner").value.trim(),
 date:new Date().toLocaleDateString()
 });
 
-if(saveData(KEYS.projects,projects)){
-["projectName","projectDescription","projectCategory","projectCreator"].forEach(id=>{
+if(write(STORE.projects,data)){
+["creationName","creationDescription","creationCategory","creationOwner"].forEach(id=>{
 document.getElementById(id).value="";
 });
-renderAll();
+refresh();
 }
 }
 
-function addSkill(){
-const name=document.getElementById("skillName").value.trim();
-const type=document.getElementById("skillType").value;
-const person=document.getElementById("skillPerson").value.trim();
-const details=document.getElementById("skillDetails").value.trim();
+function createSignal(){
+const name=document.getElementById("signalName").value.trim();
 
 if(!name){
 alert("Enter a skill.");
 return;
 }
 
-const skills=getData(KEYS.skills);
+const data=read(STORE.signals);
 
-skills.unshift({
-id:makeId(),
+data.unshift({
+id:uid(),
 name,
-type,
-person,
-details,
+type:document.getElementById("signalType").value,
+owner:document.getElementById("signalOwner").value.trim(),
+description:document.getElementById("signalDescription").value.trim(),
 date:new Date().toLocaleDateString()
 });
 
-if(saveData(KEYS.skills,skills)){
-["skillName","skillPerson","skillDetails"].forEach(id=>{
+if(write(STORE.signals,data)){
+["signalName","signalOwner","signalDescription"].forEach(id=>{
 document.getElementById(id).value="";
 });
-renderAll();
+refresh();
 }
 }
 
-function deleteEntry(key,id){
-if(!confirm("Remove this entry from this device?"))return;
+function removeRecord(key,id){
+if(!confirm("Delete this record from this device?"))return;
 
-const data=getData(key).filter(item=>item.id!==id);
-
-if(saveData(key,data))renderAll();
+write(key,read(key).filter(item=>item.id!==id));
+refresh();
 }
 
-function renderProfiles(){
-const profiles=getData(KEYS.profiles);
-const target=document.getElementById("profilesList");
+function displayBuilders(){
+const data=read(STORE.builders);
 
-target.innerHTML=profiles.map(profile=>`
-<div class="item">
-<b>${escapeHTML(profile.name)}</b>
-<div class="tag">${escapeHTML(profile.role||"BUILDER")}</div>
-<p class="muted">${escapeHTML(profile.bio||"No introduction added.")}</p>
-<p class="small-note">SKILLS: ${escapeHTML(profile.skills||"Not specified")}</p>
-<p class="small-note">REGISTERED: ${escapeHTML(profile.date)}</p>
-<div class="item-actions">
-<button class="delete" onclick="deleteEntry('${KEYS.profiles}','${profile.id}')">DELETE PROFILE</button>
+document.getElementById("builderList").innerHTML=
+data.map(item=>`
+<div class="record">
+<strong>${clean(item.name)}</strong>
+<div class="tag">${clean(item.role||"BUILDER")}</div>
+<p class="muted">${clean(item.about||"No introduction provided.")}</p>
+<p class="muted">SKILLS: ${clean(item.skills||"Not listed")}</p>
+<p class="muted">DATE: ${clean(item.date)}</p>
+<button class="remove" onclick="removeRecord('${STORE.builders}','${item.id}')">REMOVE</button>
 </div>
-</div>
-`).join("")||'<div class="empty">No builder profiles yet. Introduce yourself to the Legion.</div>';
+`).join("")||'<div class="empty">The registry is waiting for its first builder.</div>';
 }
 
-function renderProjects(){
-const projects=getData(KEYS.projects);
-const target=document.getElementById("projectsList");
-const query=document.getElementById("projectSearch").value.toLowerCase().trim();
+function displayProjects(){
+const query=document.getElementById("archiveSearch").value.toLowerCase().trim();
 
-const filtered=projects.filter(project=>
-[project.name,project.description,project.category,project.creator]
+const data=read(STORE.projects).filter(item=>
+[item.name,item.description,item.category,item.owner]
 .join(" ").toLowerCase().includes(query)
 );
 
-target.innerHTML=filtered.map(project=>`
-<div class="item">
-<b>${escapeHTML(project.name)}</b>
-<div class="muted">${escapeHTML(project.description||"No description provided.")}</div>
-<div>
-<span class="tag">${escapeHTML(project.category||"GENERAL")}</span>
-<span class="tag">${escapeHTML(project.creator||"UNKNOWN BUILDER")}</span>
+document.getElementById("projectList").innerHTML=
+data.map(item=>`
+<div class="record">
+<strong>${clean(item.name)}</strong>
+<p class="muted">${clean(item.description||"No description provided.")}</p>
+<span class="tag">${clean(item.category||"GENERAL")}</span>
+<span class="tag">${clean(item.owner||"UNKNOWN CREATOR")}</span>
+<p class="muted">ARCHIVED: ${clean(item.date)}</p>
+<button class="remove" onclick="removeRecord('${STORE.projects}','${item.id}')">REMOVE</button>
 </div>
-<p class="small-note">TRANSMITTED: ${escapeHTML(project.date)}</p>
-<button class="delete" onclick="deleteEntry('${KEYS.projects}','${project.id}')">DELETE PROJECT</button>
+`).join("")||'<div class="empty">No projects match this search.</div>';
+}
+
+function displaySignals(){
+const data=read(STORE.signals);
+
+document.getElementById("signalList").innerHTML=
+data.map(item=>`
+<div class="record">
+<strong>${clean(item.name)}</strong>
+<div class="tag">${clean(item.type)}</div>
+<p class="muted">${clean(item.description||"No additional information.")}</p>
+<p class="muted">BUILDER: ${clean(item.owner||"NOT SPECIFIED")}</p>
+<button class="remove" onclick="removeRecord('${STORE.signals}','${item.id}')">REMOVE</button>
 </div>
-`).join("")||'<div class="empty">No matching project transmissions found.</div>';
+`).join("")||'<div class="empty">No active skill signals.</div>';
 }
 
-function renderSkills(){
-const skills=getData(KEYS.skills);
-const target=document.getElementById("skillsList");
-
-target.innerHTML=skills.map(skill=>`
-<div class="item">
-<b>${escapeHTML(skill.name)}</b>
-<div class="tag">${escapeHTML(skill.type)}</div>
-<div class="muted">${escapeHTML(skill.details||"No additional details.")}</div>
-<p class="small-note">BUILDER: ${escapeHTML(skill.person||"NOT SPECIFIED")}</p>
-<button class="delete" onclick="deleteEntry('${KEYS.skills}','${skill.id}')">DELETE SIGNAL</button>
-</div>
-`).join("")||'<div class="empty">No collaboration signals yet.</div>';
+function updateStatistics(){
+document.getElementById("totalProfiles").textContent=read(STORE.builders).length;
+document.getElementById("totalProjects").textContent=read(STORE.projects).length;
+document.getElementById("totalSignals").textContent=read(STORE.signals).length;
 }
 
-function renderStats(){
-document.getElementById("projectCount").textContent=getData(KEYS.projects).length;
-document.getElementById("skillCount").textContent=getData(KEYS.skills).length;
-document.getElementById("profileCount").textContent=getData(KEYS.profiles).length;
+function refresh(){
+displayBuilders();
+displayProjects();
+displaySignals();
+updateStatistics();
 }
 
-function renderAll(){
-renderProfiles();
-renderProjects();
-renderSkills();
-renderStats();
-}
-
-function exportData(){
+function backupLegion(){
 const backup={
-platform:"CAESAR COMMAND",
-section:"THE LEGION",
-exportedAt:new Date().toISOString(),
-profiles:getData(KEYS.profiles),
-projects:getData(KEYS.projects),
-skills:getData(KEYS.skills)
+name:"CAESAR COMMAND — THE LEGION",
+version:"2.1",
+exported:new Date().toISOString(),
+builders:read(STORE.builders),
+projects:read(STORE.projects),
+signals:read(STORE.signals)
 };
 
-const blob=new Blob(
+const file=new Blob(
 [JSON.stringify(backup,null,2)],
 {type:"application/json"}
 );
 
-const url=URL.createObjectURL(blob);
+const url=URL.createObjectURL(file);
 const link=document.createElement("a");
 
 link.href=url;
-link.download="caesar-legion-backup.json";
+link.download="CAESAR-LEGION-BACKUP.json";
 document.body.appendChild(link);
 link.click();
 link.remove();
 
-URL.revokeObjectURL(url);
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-renderAll();
+refresh();
 </script></body>
 </html>
