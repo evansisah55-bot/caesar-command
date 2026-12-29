@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>CAESAR AI | Think. Create. Execute.</title>
 
 <style>
@@ -43,6 +44,27 @@ header p {
   padding: 20px;
 }
 
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.memory-status {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.clear-button {
+  background: transparent;
+  color: #d4af37;
+  border: 1px solid #806323;
+  padding: 9px 12px;
+  border-radius: 7px;
+}
+
 .chat-box {
   height: 60vh;
   min-height: 350px;
@@ -57,7 +79,7 @@ header p {
   padding: 12px 15px;
   margin: 12px 0;
   border-radius: 10px;
-  line-height: 1.5;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -98,13 +120,16 @@ input {
   font-size: 15px;
 }
 
-button {
+.send-button {
   padding: 0 22px;
   background: #d4af37;
   color: #080808;
   border: none;
   border-radius: 8px;
   font-weight: bold;
+}
+
+button {
   cursor: pointer;
 }
 
@@ -132,7 +157,7 @@ footer {
     flex-direction: column;
   }
 
-  button {
+  .send-button {
     padding: 14px;
   }
 }
@@ -148,12 +173,17 @@ footer {
 
 <div class="container">
 
-  <div class="chat-box" id="chatBox">
-    <div class="message ai">
-      <span class="label">CAESAR AI</span>
-      Welcome to CAESAR AI. What are we building today?
-    </div>
+  <div class="toolbar">
+    <span class="memory-status" id="memoryStatus">
+      Device memory enabled
+    </span>
+
+    <button class="clear-button" id="clearButton" type="button">
+      CLEAR CHAT
+    </button>
   </div>
+
+  <div class="chat-box" id="chatBox"></div>
 
   <form id="chatForm">
     <input
@@ -163,7 +193,10 @@ footer {
       autocomplete="off"
       required
     >
-    <button type="submit" id="sendButton">SEND</button>
+
+    <button type="submit" class="send-button" id="sendButton">
+      SEND
+    </button>
   </form>
 
   <div class="status" id="status"></div>
@@ -180,9 +213,49 @@ const chatForm = document.getElementById("chatForm");
 const messageInput = document.getElementById("messageInput");
 const sendButton = document.getElementById("sendButton");
 const statusText = document.getElementById("status");
+const clearButton = document.getElementById("clearButton");
+
+const STORAGE_KEY = "caesar_ai_conversation_v1";
 
 let history = [];
 let sending = false;
+
+function saveMemory() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(history)
+    );
+
+    return true;
+  } catch (error) {
+    statusText.textContent =
+      "Unable to save conversation on this device.";
+
+    return false;
+  }
+}
+
+function loadMemory() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+      const parsed = JSON.parse(saved);
+
+      if (Array.isArray(parsed)) {
+        history = parsed.filter(item =>
+          item &&
+          (item.role === "user" || item.role === "model") &&
+          Array.isArray(item.parts) &&
+          typeof item.parts[0]?.text === "string"
+        ).slice(-40);
+      }
+    }
+  } catch (error) {
+    history = [];
+  }
+}
 
 function addMessage(sender, message) {
   const box = document.createElement("div");
@@ -190,7 +263,9 @@ function addMessage(sender, message) {
 
   const label = document.createElement("span");
   label.className = "label";
-  label.textContent = sender === "user" ? "YOU" : "CAESAR AI";
+
+  label.textContent =
+    sender === "user" ? "YOU" : "CAESAR AI";
 
   const content = document.createElement("div");
   content.textContent = message;
@@ -200,9 +275,30 @@ function addMessage(sender, message) {
 
   chatBox.appendChild(box);
   chatBox.scrollTop = chatBox.scrollHeight;
-
-  return box;
 }
+
+function displayWelcome() {
+  chatBox.innerHTML = "";
+
+  if (history.length === 0) {
+    addMessage(
+      "ai",
+      "Welcome to CAESAR AI. What are we building today?"
+    );
+
+    return;
+  }
+
+  history.forEach(item => {
+    const sender =
+      item.role === "user" ? "user" : "ai";
+
+    addMessage(sender, item.parts[0].text);
+  });
+}
+
+loadMemory();
+displayWelcome();
 
 chatForm.addEventListener("submit", async function(event) {
   event.preventDefault();
@@ -214,20 +310,25 @@ chatForm.addEventListener("submit", async function(event) {
   if (!message) return;
 
   sending = true;
+
   sendButton.disabled = true;
   sendButton.textContent = "WAIT...";
   messageInput.disabled = true;
+
   statusText.textContent = "CAESAR AI is thinking...";
 
   addMessage("user", message);
+
   messageInput.value = "";
 
   try {
     const response = await fetch("/api/chat", {
       method: "POST",
+
       headers: {
         "Content-Type": "application/json"
       },
+
       body: JSON.stringify({
         message: message,
         history: history
@@ -237,7 +338,9 @@ chatForm.addEventListener("submit", async function(event) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Server error: " + response.status);
+      throw new Error(
+        data.error || "Server error: " + response.status
+      );
     }
 
     if (!data.reply) {
@@ -247,9 +350,20 @@ chatForm.addEventListener("submit", async function(event) {
     addMessage("ai", data.reply);
 
     history.push(
-      { role: "user", parts: [{ text: message }] },
-      { role: "model", parts: [{ text: data.reply }] }
+      {
+        role: "user",
+        parts: [{ text: message }]
+      },
+      {
+        role: "model",
+        parts: [{ text: data.reply }]
+      }
     );
+
+    // Keep the latest 20 exchanges.
+    history = history.slice(-40);
+
+    saveMemory();
 
     statusText.textContent = "";
 
@@ -260,15 +374,37 @@ chatForm.addEventListener("submit", async function(event) {
     );
 
     statusText.textContent = "Please try again.";
+
     messageInput.value = message;
 
   } finally {
     sending = false;
+
     sendButton.disabled = false;
     sendButton.textContent = "SEND";
+
     messageInput.disabled = false;
     messageInput.focus();
   }
+});
+
+clearButton.addEventListener("click", function() {
+
+  if (sending) return;
+
+  const confirmed = confirm(
+    "Clear all saved CAESAR AI conversations on this device?"
+  );
+
+  if (!confirmed) return;
+
+  history = [];
+
+  localStorage.removeItem(STORAGE_KEY);
+
+  displayWelcome();
+
+  statusText.textContent = "Conversation memory cleared.";
 });
 </script>
 
