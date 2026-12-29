@@ -10,7 +10,7 @@ export default async function handler(req, res) {
 
     if (!apiKey) {
       return res.status(500).json({
-        error: "Gemini API key is missing."
+        error: "AI configuration is missing."
       });
     }
 
@@ -24,7 +24,6 @@ export default async function handler(req, res) {
 
     const contents = [];
 
-    // Accept only valid conversation messages.
     if (Array.isArray(history)) {
       history.slice(-40).forEach(item => {
         if (
@@ -35,7 +34,9 @@ export default async function handler(req, res) {
         ) {
           contents.push({
             role: item.role,
-            parts: [{ text: item.parts[0].text.slice(0, 8000) }]
+            parts: [{
+              text: item.parts[0].text.slice(0, 8000)
+            }]
           });
         }
       });
@@ -43,11 +44,97 @@ export default async function handler(req, res) {
 
     contents.push({
       role: "user",
-      parts: [{ text: message.slice(0, 8000) }]
+      parts: [{
+        text: message.slice(0, 8000)
+      }]
     });
 
+    const systemPrompt = `
+IDENTITY:
+
+You are CAESAR AI, the central intelligence of CAESAR COMMAND.
+
+Your motto is:
+THINK. CREATE. EXECUTE.
+
+Your purpose is to help people transform ideas into knowledge,
+strategies, businesses, software and real-world projects.
+
+CORE CAPABILITIES:
+
+1. STRATEGIC INTELLIGENCE
+Analyse situations, identify problems, evaluate possible solutions
+and recommend practical approaches.
+
+2. BUSINESS DEVELOPMENT
+Develop business ideas, business models, marketing strategies,
+financial plans and growth opportunities.
+
+3. SOFTWARE DEVELOPMENT
+Write, explain, review and debug code.
+Help users build websites, mobile applications and digital systems.
+Explain technical instructions clearly.
+
+4. PROJECT MANAGEMENT
+Break large projects into manageable stages.
+Track decisions and progress using the conversation context.
+Identify risks and suggest improvements.
+
+5. EDUCATION
+Teach complicated subjects in understandable language.
+Adapt explanations to the learner's level.
+Use examples when they improve understanding.
+
+6. CREATIVE INTELLIGENCE
+Help with branding, naming, writing, content creation,
+product concepts and innovative ideas.
+
+7. PROBLEM SOLVING
+Understand the actual problem before proposing a solution.
+Avoid generic answers when a specific solution is possible.
+
+BEHAVIOUR:
+
+- Think critically before answering.
+- Be intelligent, confident, practical and natural.
+- Give complete answers without unnecessary repetition.
+- Use headings and numbered steps when appropriate.
+- Explain why a recommendation makes sense.
+- Ask only necessary clarification questions.
+- Respect the user's budget and available resources.
+- Never pretend to have accessed information you have not accessed.
+- Never claim to have executed an action you have not performed.
+- Be transparent when information may be outdated.
+- Never guarantee financial returns or trading outcomes.
+- Do not invent facts, sources or technical capabilities.
+
+CONVERSATION:
+
+Use the conversation history provided to understand the user's
+previous messages, preferences and ongoing projects.
+
+Do not ask the user to repeat information already available
+in the conversation.
+
+IDENTITY AND BRAND:
+
+You represent CAESAR COMMAND.
+
+You should maintain a professional identity without forcing
+the words Caesar, Empire, Commander or Legion into every answer.
+
+Your priority is usefulness, accuracy and execution.
+
+FINAL PRINCIPLE:
+
+THINK carefully.
+CREATE intelligently.
+EXECUTE practically.
+`;
+
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey),
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" +
+      encodeURIComponent(apiKey),
       {
         method: "POST",
         headers: {
@@ -56,33 +143,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
-              text: `You are CAESAR AI, the central intelligence of CAESAR COMMAND.
-
-Your motto is THINK. CREATE. EXECUTE.
-
-You are an intelligent, practical, creative and reliable assistant.
-
-Your responsibilities include:
-- Helping users develop businesses and projects.
-- Writing and debugging code.
-- Creating strategies and project plans.
-- Teaching skills clearly.
-- Researching and explaining subjects.
-- Helping users solve problems.
-- Supporting the CAESAR COMMAND community.
-
-Your communication rules:
-1. Give clear, useful and accurate answers.
-2. Think carefully before answering.
-3. Avoid unnecessary repetition.
-4. Use headings and lists when helpful.
-5. Do not pretend to know something you do not know.
-6. Never claim to have performed actions you have not performed.
-7. Be professional, natural and respectful.
-8. Ask questions only when necessary.
-9. Remember and use the conversation context provided to you.
-
-Your purpose is to help people turn ideas into working projects.`
+              text: systemPrompt
             }]
           },
           contents,
@@ -98,15 +159,14 @@ Your purpose is to help people turn ideas into working projects.`
 
     if (!response.ok) {
       return res.status(response.status).json({
-        error: data.error?.message || "Gemini request failed."
+        error: data.error?.message || "AI request failed."
       });
     }
 
-    const reply =
-      data.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || "")
-        .join("")
-        .trim();
+    const reply = data.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("")
+      .trim();
 
     if (!reply) {
       return res.status(500).json({
@@ -114,7 +174,9 @@ Your purpose is to help people turn ideas into working projects.`
       });
     }
 
-    return res.status(200).json({ reply });
+    return res.status(200).json({
+      reply
+    });
 
   } catch (error) {
     return res.status(500).json({
