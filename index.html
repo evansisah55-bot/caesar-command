@@ -19,9 +19,7 @@
   --line:rgba(216,180,92,.25);
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -34,10 +32,7 @@ body {
   min-height:100vh;
 }
 
-a {
-  text-decoration:none;
-  color:inherit;
-}
+a { text-decoration:none; color:inherit; }
 
 header {
   height:70px;
@@ -109,16 +104,13 @@ main {
   font-size:46px;
   font-weight:bold;
   color:var(--gold2);
-
   background:
     radial-gradient(circle at 35% 30%,
     #fff0bd,#b98a34 20%,#3d2514 48%,#08090c 75%);
-
   box-shadow:
     0 0 30px #d8b45c88,
     0 0 75px #d8b45c33,
     inset 0 0 20px #ffe2a0;
-
   animation:pulse 3s infinite;
   z-index:2;
 }
@@ -154,13 +146,8 @@ main {
   animation:scan 4s infinite;
 }
 
-@keyframes spin {
-  to {transform:rotate(360deg)}
-}
-
-@keyframes reverse {
-  to {transform:rotate(-360deg)}
-}
+@keyframes spin { to {transform:rotate(360deg)} }
+@keyframes reverse { to {transform:rotate(-360deg)} }
 
 @keyframes pulse {
   50% {
@@ -209,6 +196,24 @@ main {
   box-shadow:0 0 35px #d8b45c88;
 }
 
+.creative-launch {
+  display:inline-block;
+  margin:10px 0;
+  padding:13px 25px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  color:var(--gold2);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  transition:.25s;
+}
+
+.creative-launch:hover {
+  background:#d8b45c18;
+  transform:translateY(-3px);
+}
+
 .pathway {
   display:grid;
   grid-template-columns:1fr auto 1fr auto 1fr;
@@ -236,9 +241,7 @@ main {
   font-size:9px;
 }
 
-.arrow {
-  color:var(--gold);
-}
+.arrow { color:var(--gold); }
 
 .section-title {
   color:var(--gold2);
@@ -325,39 +328,17 @@ footer {
 }
 
 @media(max-width:700px) {
-  .modules {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  header {
-    padding:0 15px;
-  }
-
-  .orb-wrap {
-    transform:scale(.9);
-  }
+  .modules { grid-template-columns:repeat(2,1fr); }
+  header { padding:0 15px; }
+  .orb-wrap { transform:scale(.9); }
 }
 
 @media(max-width:420px) {
-  .modules {
-    grid-template-columns:1fr;
-  }
-
-  .pathway {
-    gap:4px;
-  }
-
-  .path-step {
-    font-size:9px;
-  }
-
-  .path-step small {
-    font-size:8px;
-  }
-
-  .arrow {
-    font-size:12px;
-  }
+  .modules { grid-template-columns:1fr; }
+  .pathway { gap:4px; }
+  .path-step { font-size:9px; }
+  .path-step small { font-size:8px; }
+  .arrow { font-size:12px; }
 }
 </style>
 </head>
@@ -370,18 +351,14 @@ footer {
     <small>THE EMPIRE OF BUILDERS</small>
   </a>
 
-  <div class="status" id="connection">
-    ● CONNECTING
-  </div>
+  <div class="status" id="connection">● CONNECTING</div>
 </header>
 
 <main>
 
 <section class="hero">
 
-  <div class="eyebrow">
-    CENTRAL COMMAND SYSTEM
-  </div>
+  <div class="eyebrow">CENTRAL COMMAND SYSTEM</div>
 
   <div class="orb-wrap">
     <div class="ring three"></div>
@@ -397,6 +374,12 @@ footer {
 
   <a href="ai.html" class="launch">
     LAUNCH CAESAR AI →
+  </a>
+
+  <br>
+
+  <a href="creative.html" class="creative-launch">
+    ✦ ENTER CREATIVE STUDIO →
   </a>
 
 </section>
@@ -424,9 +407,7 @@ footer {
 
 </section>
 
-<h2 class="section-title">
-  COMMAND MODULES
-</h2>
+<h2 class="section-title">COMMAND MODULES</h2>
 
 <section class="modules">
 
@@ -470,6 +451,13 @@ footer {
     <h3>THE LEGION</h3>
     <p>Connect builders, creators, innovators and collaborators.</p>
     <span class="open">ENTER THE LEGION →</span>
+  </a>
+
+  <a href="creative.html" class="module">
+    <div class="module-icon">🎬</div>
+    <h3>CREATIVE STUDIO</h3>
+    <p>Generate AI images and develop cinematic creative projects.</p>
+    <span class="open">ENTER CREATIVE STUDIO →</span>
   </a>
 
 </section>
