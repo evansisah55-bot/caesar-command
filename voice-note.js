@@ -22,6 +22,7 @@
   let previewUrl = null;
 
   const style = document.createElement("style");
+
   style.textContent = `
     .voice-note-panel {
       margin-top:14px;
@@ -30,6 +31,7 @@
       border:1px solid rgba(216,180,92,.3);
       border-radius:12px;
     }
+
     .voice-note-title {
       color:#d8b45c;
       font-size:10px;
@@ -37,11 +39,13 @@
       margin-bottom:12px;
       font-weight:bold;
     }
+
     .voice-note-actions {
       display:flex;
       gap:8px;
       flex-wrap:wrap;
     }
+
     .voice-note-button {
       flex:1;
       min-width:100px;
@@ -53,38 +57,46 @@
       font-size:11px;
       font-weight:bold;
     }
+
     .voice-note-button.recording {
       border-color:#ff5555;
       color:#ff7777;
       animation:voicePulse 1.2s infinite;
     }
+
     .voice-note-button:disabled {
       opacity:.4;
       cursor:not-allowed;
     }
+
     .voice-note-timer {
       color:#68cfff;
       font-size:12px;
       margin:10px 0;
     }
+
     .voice-note-preview {
       display:none;
       width:100%;
       margin-top:12px;
     }
+
     .voice-note-hint {
       color:#89919d;
       font-size:10px;
       margin-top:9px;
       line-height:1.5;
     }
+
     @keyframes voicePulse {
       50% { opacity:.45; }
     }
   `;
+
   document.head.appendChild(style);
 
   const panel = document.createElement("section");
+
   panel.className = "voice-note-panel";
 
   panel.innerHTML = `
@@ -93,26 +105,38 @@
     </div>
 
     <div class="voice-note-actions">
-      <button type="button" id="vnRecord"
-        class="voice-note-button">🎙 RECORD</button>
 
-      <button type="button" id="vnSend"
-        class="voice-note-button" disabled>
+      <button type="button"
+        id="vnRecord"
+        class="voice-note-button">
+        🎙 RECORD
+      </button>
+
+      <button type="button"
+        id="vnSend"
+        class="voice-note-button"
+        disabled>
         SEND TO CAESAR
       </button>
 
-      <button type="button" id="vnDiscard"
-        class="voice-note-button" disabled>
+      <button type="button"
+        id="vnDiscard"
+        class="voice-note-button"
+        disabled>
         DISCARD
       </button>
+
     </div>
 
     <div id="vnTimer" class="voice-note-timer">
       Ready to record
     </div>
 
-    <audio id="vnPreview"
-      class="voice-note-preview" controls></audio>
+    <audio
+      id="vnPreview"
+      class="voice-note-preview"
+      controls>
+    </audio>
 
     <div class="voice-note-hint">
       Record a voice message and send it to CAESAR.
@@ -133,9 +157,11 @@
   }
 
   function formatTime(value) {
-    return String(Math.floor(value / 60)).padStart(2, "0")
-      + ":" +
-      String(value % 60).padStart(2, "0");
+    return (
+      String(Math.floor(value / 60)).padStart(2, "0") +
+      ":" +
+      String(value % 60).padStart(2, "0")
+    );
   }
 
   function releaseMicrophone() {
@@ -169,14 +195,19 @@
       resetTimer();
       releaseMicrophone();
       recordButton.disabled = false;
-      setStatus("Could not stop recording. Please try again.");
+
+      setStatus("Could not stop recording. Try again.");
     }
   }
 
   async function startRecording() {
-    if (!navigator.mediaDevices?.getUserMedia ||
-        !window.MediaRecorder) {
-      setStatus("Recording is unsupported. Use Chrome over HTTPS.");
+    if (
+      !navigator.mediaDevices?.getUserMedia ||
+      !window.MediaRecorder
+    ) {
+      setStatus(
+        "Recording is unsupported. Use Chrome over HTTPS."
+      );
       return;
     }
 
@@ -197,7 +228,9 @@
       );
 
       recorder = selectedFormat
-        ? new MediaRecorder(stream, { mimeType: selectedFormat })
+        ? new MediaRecorder(stream, {
+            mimeType: selectedFormat
+          })
         : new MediaRecorder(stream);
 
       chunks = [];
@@ -205,6 +238,7 @@
       seconds = 0;
 
       revokePreview();
+
       preview.removeAttribute("src");
       preview.style.display = "none";
 
@@ -217,10 +251,13 @@
       recorder.onerror = () => {
         resetTimer();
         releaseMicrophone();
+
         recording = false;
+
         recordButton.disabled = false;
         recordButton.classList.remove("recording");
         recordButton.textContent = "🎙 RECORD";
+
         setStatus("Recording error. Please try again.");
       };
 
@@ -238,25 +275,34 @@
         }
 
         audioBlob = new Blob(chunks, {
-          type: recorder.mimeType ||
+          type:
+            recorder.mimeType ||
             chunks[0].type ||
             "audio/webm"
         });
 
         if (audioBlob.size > MAX_AUDIO_BYTES) {
           audioBlob = null;
+
           sendButton.disabled = true;
           discardButton.disabled = true;
+
           recordButton.textContent = "🎙 RECORD AGAIN";
-          setStatus("Recording too large. Record a shorter message.");
+
+          setStatus(
+            "Recording too large. Please record a shorter message."
+          );
+
           return;
         }
 
         previewUrl = URL.createObjectURL(audioBlob);
+
         preview.src = previewUrl;
         preview.style.display = "block";
 
         recordButton.textContent = "🎙 RECORD AGAIN";
+
         sendButton.disabled = false;
         discardButton.disabled = false;
 
@@ -267,6 +313,7 @@
       };
 
       recorder.start();
+
       recording = true;
 
       recordButton.textContent = "■ STOP RECORDING";
@@ -276,10 +323,12 @@
       discardButton.disabled = true;
 
       timerDisplay.textContent = "00:00";
+
       setStatus("CAESAR is recording...");
 
       timer = setInterval(() => {
         seconds++;
+
         timerDisplay.textContent = formatTime(seconds);
 
         if (seconds >= MAX_SECONDS) {
@@ -289,6 +338,7 @@
 
     } catch (error) {
       releaseMicrophone();
+
       recordButton.disabled = false;
 
       setStatus(
@@ -302,6 +352,7 @@
   function discardRecording() {
     if (recording) {
       recording = false;
+
       try {
         recorder.stop();
       } catch (error) {}
@@ -321,11 +372,13 @@
 
     sendButton.disabled = true;
     discardButton.disabled = true;
+
     recordButton.disabled = false;
     recordButton.textContent = "🎙 RECORD";
     recordButton.classList.remove("recording");
 
     timerDisplay.textContent = "Ready to record";
+
     setStatus("Voice note discarded.");
   }
 
@@ -338,7 +391,9 @@
         const comma = result.indexOf(",");
 
         if (comma < 0) {
-          reject(new Error("Could not encode recording."));
+          reject(
+            new Error("Could not encode recording.")
+          );
           return;
         }
 
@@ -346,29 +401,37 @@
       };
 
       reader.onerror = () => {
-        reject(new Error("Could not read audio recording."));
+        reject(
+          new Error("Could not read audio recording.")
+        );
       };
 
       reader.readAsDataURL(blob);
     });
   }
 
-  function saveVoiceExchange(reply) {
+  function saveVoiceExchange(transcript, answer) {
     try {
       const stored = JSON.parse(
         localStorage.getItem(HISTORY_KEY) || "[]"
       );
 
-      const history = Array.isArray(stored) ? stored : [];
+      const history = Array.isArray(stored)
+        ? stored
+        : [];
 
       history.push(
         {
           role: "user",
-          parts: [{ text: "🎙 Audio message sent" }]
+          parts: [
+            { text: transcript }
+          ]
         },
         {
           role: "model",
-          parts: [{ text: reply }]
+          parts: [
+            { text: answer }
+          ]
         }
       );
 
@@ -386,17 +449,21 @@
 
   function appendMessage(sender, labelText, message) {
     const box = document.createElement("div");
+
     box.className = "message " + sender;
 
     const label = document.createElement("span");
+
     label.className = "message-label";
     label.textContent = labelText;
 
     const content = document.createElement("div");
+
     content.className = "message-content";
     content.textContent = message;
 
     box.append(label, content);
+
     chatBox.appendChild(box);
     chatBox.scrollTop = chatBox.scrollHeight;
   }
@@ -417,14 +484,24 @@
 
       const response = await fetch("/api/voice", {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
+
         body: JSON.stringify({
           audioBase64,
-          mimeType: audioBlob.type || "audio/webm",
+
+          mimeType:
+            audioBlob.type || "audio/webm",
+
           instruction:
-            "Listen to this voice note. Transcribe the speaker accurately, understand the request, and answer helpfully. If unclear, say so."
+            "Listen carefully to this voice note. " +
+            "First transcribe the exact words spoken. " +
+            "Then understand the speaker's request and answer helpfully. " +
+            "Separate the two sections using these exact headings: " +
+            "WHAT I HEARD: and CAESAR'S RESPONSE:. " +
+            "If the audio is unclear, explain that."
         })
       });
 
@@ -433,33 +510,59 @@
       try {
         data = await response.json();
       } catch (error) {
-        throw new Error("Server returned an invalid response.");
+        throw new Error(
+          "Server returned an invalid response."
+        );
       }
 
       if (!response.ok) {
-        throw new Error(data.error || "Voice processing failed.");
+        throw new Error(
+          data.error || "Voice processing failed."
+        );
       }
 
-      if (!data.reply || typeof data.reply !== "string") {
-        throw new Error("CAESAR returned an empty response.");
+      if (
+        !data.reply ||
+        typeof data.reply !== "string"
+      ) {
+        throw new Error(
+          "CAESAR returned an empty response."
+        );
       }
+
+      const reply = data.reply;
+
+      const match = reply.match(
+        /WHAT I HEARD:\s*([\s\S]*?)\s*CAESAR['’]S RESPONSE:\s*([\s\S]*)/i
+      );
+
+      const transcript = match
+        ? match[1].trim()
+        : "🎙 Audio message sent";
+
+      const answer = match
+        ? match[2].trim()
+        : reply;
 
       appendMessage(
         "user",
         "YOU · VOICE NOTE",
-        "🎙 Audio message sent"
+        transcript
       );
 
       appendMessage(
         "ai",
         "CAESAR AI",
-        data.reply
+        answer
       );
 
-      saveVoiceExchange(data.reply);
+      saveVoiceExchange(transcript, answer);
 
       discardRecording();
-      setStatus("CAESAR has processed your voice note.");
+
+      setStatus(
+        "CAESAR has processed your voice conversation."
+      );
 
     } catch (error) {
       setStatus(
@@ -469,6 +572,7 @@
 
     } finally {
       busy = false;
+
       recordButton.disabled = false;
       sendButton.disabled = !audioBlob;
       discardButton.disabled = !audioBlob;
@@ -485,7 +589,10 @@
     }
   });
 
-  sendButton.addEventListener("click", sendVoiceNote);
+  sendButton.addEventListener(
+    "click",
+    sendVoiceNote
+  );
 
   discardButton.addEventListener("click", () => {
     if (!busy) discardRecording();
