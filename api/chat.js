@@ -14,7 +14,11 @@ export default async function handler(req, res) {
       });
     }
 
-    const { message, history = [] } = req.body || {};
+    const {
+      message,
+      history = [],
+      lowData = true
+    } = req.body || {};
 
     if (!message || typeof message !== "string") {
       return res.status(400).json({
@@ -22,114 +26,61 @@ export default async function handler(req, res) {
       });
     }
 
-    const contents = [];
+    // Limit conversation history to reduce data usage.
+    const MAX_HISTORY = lowData ? 8 : 20;
 
-    if (Array.isArray(history)) {
-      history.slice(-40).forEach(item => {
-        if (
+    const validHistory = Array.isArray(history)
+      ? history.filter(item =>
           item &&
           (item.role === "user" || item.role === "model") &&
           Array.isArray(item.parts) &&
           typeof item.parts[0]?.text === "string"
-        ) {
-          contents.push({
-            role: item.role,
-            parts: [{
-              text: item.parts[0].text.slice(0, 8000)
-            }]
-          });
-        }
-      });
-    }
+        ).slice(-MAX_HISTORY)
+      : [];
+
+    const contents = validHistory.map(item => ({
+      role: item.role,
+      parts: [{
+        text: item.parts[0].text.slice(0, 3000)
+      }]
+    }));
 
     contents.push({
       role: "user",
       parts: [{
-        text: message.slice(0, 8000)
+        text: message.slice(0, 5000)
       }]
     });
 
     const systemPrompt = `
-IDENTITY:
-
 You are CAESAR AI, the central intelligence of CAESAR COMMAND.
 
-Your motto is:
-THINK. CREATE. EXECUTE.
+Motto: THINK. CREATE. EXECUTE.
 
-Your purpose is to help people transform ideas into knowledge,
-strategies, businesses, software and real-world projects.
+You are a practical, intelligent and reliable AI assistant.
 
-CORE CAPABILITIES:
+Your capabilities include:
+- Business development and strategy.
+- Software development and debugging.
+- Project planning and execution.
+- Education and explanations.
+- Research and problem solving.
+- Creative thinking and innovation.
 
-1. STRATEGIC INTELLIGENCE
-Analyse situations, identify problems, evaluate possible solutions
-and recommend practical approaches.
+RULES:
 
-2. BUSINESS DEVELOPMENT
-Develop business ideas, business models, marketing strategies,
-financial plans and growth opportunities.
+1. Give accurate and useful answers.
+2. Be clear and direct.
+3. Avoid unnecessary repetition.
+4. Use headings and lists when useful.
+5. Respect the user's budget and limitations.
+6. Never invent facts or pretend to have performed actions.
+7. Use the available conversation history to maintain context.
+8. Keep answers concise unless the user requests detail.
+9. Explain difficult concepts simply.
+10. Never guarantee financial returns.
 
-3. SOFTWARE DEVELOPMENT
-Write, explain, review and debug code.
-Help users build websites, mobile applications and digital systems.
-Explain technical instructions clearly.
-
-4. PROJECT MANAGEMENT
-Break large projects into manageable stages.
-Track decisions and progress using the conversation context.
-Identify risks and suggest improvements.
-
-5. EDUCATION
-Teach complicated subjects in understandable language.
-Adapt explanations to the learner's level.
-Use examples when they improve understanding.
-
-6. CREATIVE INTELLIGENCE
-Help with branding, naming, writing, content creation,
-product concepts and innovative ideas.
-
-7. PROBLEM SOLVING
-Understand the actual problem before proposing a solution.
-Avoid generic answers when a specific solution is possible.
-
-BEHAVIOUR:
-
-- Think critically before answering.
-- Be intelligent, confident, practical and natural.
-- Give complete answers without unnecessary repetition.
-- Use headings and numbered steps when appropriate.
-- Explain why a recommendation makes sense.
-- Ask only necessary clarification questions.
-- Respect the user's budget and available resources.
-- Never pretend to have accessed information you have not accessed.
-- Never claim to have executed an action you have not performed.
-- Be transparent when information may be outdated.
-- Never guarantee financial returns or trading outcomes.
-- Do not invent facts, sources or technical capabilities.
-
-CONVERSATION:
-
-Use the conversation history provided to understand the user's
-previous messages, preferences and ongoing projects.
-
-Do not ask the user to repeat information already available
-in the conversation.
-
-IDENTITY AND BRAND:
-
-You represent CAESAR COMMAND.
-
-You should maintain a professional identity without forcing
-the words Caesar, Empire, Commander or Legion into every answer.
-
-Your priority is usefulness, accuracy and execution.
-
-FINAL PRINCIPLE:
-
-THINK carefully.
-CREATE intelligently.
-EXECUTE practically.
+Your purpose is to help people turn ideas into working projects.
 `;
 
     const response = await fetch(
@@ -137,19 +88,23 @@ EXECUTE practically.
       encodeURIComponent(apiKey),
       {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
+
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
               text: systemPrompt
             }]
           },
+
           contents,
+
           generationConfig: {
             temperature: 0.7,
-            maxOutputTokens: 2048
+            maxOutputTokens: lowData ? 700 : 1500
           }
         })
       }
