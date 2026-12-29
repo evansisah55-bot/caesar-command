@@ -399,7 +399,8 @@ footer {
   <div class="section-title" id="workspaceTitle">
     IMAGE GENERATION
   </div>
-  <div class="badge">PUTER AI</div>
+
+  <div class="badge">POLLINATIONS AI</div>
 </div>
 
 <label class="upload" for="mediaInput">
@@ -425,11 +426,10 @@ Example: A luxurious black Mercedes-Benz parked outside a futuristic mansion, ci
 <div class="settings">
 
 <label class="setting">
-  IMAGE QUALITY
+  IMAGE SIZE
   <select id="quality">
-    <option value="low">Standard</option>
-    <option value="medium">High</option>
-    <option value="high">Very High</option>
+    <option value="standard">Standard</option>
+    <option value="large">Large</option>
   </select>
 </label>
 
@@ -449,12 +449,14 @@ Example: A luxurious black Mercedes-Benz parked outside a futuristic mansion, ci
 </button>
 
 <div class="status" id="status" aria-live="polite">
-  Puter AI image engine ready. Sign in when requested to generate.
+  Pollinations image engine ready. Free generation is limited to one new image every 45 seconds per IP.
 </div>
 
 <div class="result" id="result">
   <img id="generatedImage" alt="CAESAR generated image">
-  <a class="download" id="downloadButton" href="#" target="_blank" rel="noopener">
+
+  <a class="download" id="downloadButton"
+     href="#" target="_blank" rel="noopener">
     OPEN IMAGE TO SAVE
   </a>
 </div>
@@ -468,39 +470,37 @@ Example: A luxurious black Mercedes-Benz parked outside a futuristic mansion, ci
 <div class="example-list">
 
 <button class="example">
-  Create a realistic black Mercedes-Benz with gold detailing, parked outside a luxury mansion at night.
+Create a realistic black Mercedes-Benz with gold detailing, parked outside a luxury mansion at night.
 </button>
 
 <button class="example">
-  Create a futuristic city with flying cars, cinematic lighting and incredible detail.
+Create a futuristic city with flying cars, cinematic lighting and incredible detail.
 </button>
 
 <button class="example">
-  Create a realistic Roman warrior wearing black and gold armour.
+Create a realistic Roman warrior wearing black and gold armour.
 </button>
 
 <button class="example">
-  Create a cinematic portrait of a mysterious man in a black suit.
+Create a cinematic portrait of a mysterious man in a black suit.
 </button>
 
 <button class="example">
-  Create a luxurious modern mansion surrounded by beautiful gardens.
+Create a luxurious modern mansion surrounded by beautiful gardens.
 </button>
 
 <button class="example">
-  Create a realistic futuristic spacecraft above Earth.
+Create a realistic futuristic spacecraft above Earth.
 </button>
 
 </div>
 </section>
 
 <footer>
-  CAESAR CREATIVE INTELLIGENCE · ONE EMPIRE. ONE VISION. ONE LEGION.
+CAESAR CREATIVE INTELLIGENCE · ONE EMPIRE. ONE VISION. ONE LEGION.
 </footer>
 
 </main>
-
-<script src="https://js.puter.com/v2/"></script>
 
 <script>
 const modes = document.querySelectorAll(".mode");
@@ -517,6 +517,11 @@ const downloadButton = document.getElementById("downloadButton");
 
 let currentMode = "image";
 let uploadedFile = null;
+let previewURL = null;
+let cooldownTimer = null;
+
+const COOLDOWN = 45000;
+const STORAGE_KEY = "caesar_pollinations_next_allowed";
 
 const configurations = {
   image: {
@@ -538,6 +543,259 @@ const configurations = {
   voice: {
     title:"VOICE LAB",
     placeholder:"Describe the voice transformation you want. Voice engine is not connected yet."
+  }
+};
+
+function getNextAllowed() {
+  return Number(localStorage.getItem(STORAGE_KEY) || 0);
+}
+
+function updateCooldown() {
+  const remaining = getNextAllowed() - Date.now();
+
+  if (remaining <= 0) {
+    clearInterval(cooldownTimer);
+    cooldownTimer = null;
+    generateButton.disabled = false;
+    generateButton.textContent = "GENERATE IMAGE";
+    statusBox.textContent =
+      "Pollinations image engine ready. You can generate another image.";
+    return;
+  }
+
+  generateButton.disabled = true;
+  generateButton.textContent =
+    "PLEASE WAIT " + Math.ceil(remaining / 1000) + "s";
+
+  statusBox.textContent =
+    "Free generation limit: please wait " +
+    Math.ceil(remaining / 1000) +
+    " seconds before requesting another new image.";
+}
+
+function startCooldown() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    String(Date.now() + COOLDOWN)
+  );
+
+  if (cooldownTimer) clearInterval(cooldownTimer);
+
+  updateCooldown();
+  cooldownTimer = setInterval(updateCooldown, 1000);
+}
+
+modes.forEach(button => {
+  button.addEventListener("click", () => {
+    modes.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    currentMode = button.dataset.mode;
+    const config = configurations[currentMode];
+
+    title.textContent = config.title;
+    promptBox.placeholder = config.placeholder;
+
+    result.style.display = "none";
+    uploadedFile = null;
+    mediaInput.value = "";
+
+    if (previewURL) {
+      URL.revokeObjectURL(previewURL);
+      previewURL = null;
+    }
+
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+    uploadContent.style.display = "block";
+
+    uploadContent.querySelector("strong").textContent =
+      "UPLOAD YOUR SOURCE FILE";
+
+    uploadContent.querySelector("small").textContent =
+      "Choose a photo, video or audio file";
+
+    if (currentMode === "image") {
+      updateCooldown();
+    } else {
+      generateButton.disabled = true;
+      generateButton.textContent = "ENGINE NOT CONNECTED YET";
+
+      statusBox.textContent =
+        config.title +
+        " is not connected yet. We are building these engines separately.";
+    }
+  });
+});
+
+mediaInput.addEventListener("change", () => {
+  const file = mediaInput.files[0];
+
+  if (!file) return;
+
+  if (file.size > 100 * 1024 * 1024) {
+    statusBox.textContent =
+      "File is too large. Choose a file under 100 MB.";
+
+    mediaInput.value = "";
+    return;
+  }
+
+  uploadedFile = file;
+
+  if (previewURL) URL.revokeObjectURL(previewURL);
+
+  previewURL = URL.createObjectURL(file);
+
+  if (file.type.startsWith("image/")) {
+    preview.src = previewURL;
+    preview.style.display = "block";
+    uploadContent.style.display = "none";
+  } else {
+    preview.style.display = "none";
+    uploadContent.style.display = "block";
+
+    uploadContent.querySelector("strong").textContent =
+      file.name;
+
+    uploadContent.querySelector("small").textContent =
+      file.type;
+  }
+
+  statusBox.textContent =
+    "Source file selected: " + file.name +
+    ". Upload preview only; image editing is not connected yet.";
+});
+
+document.querySelectorAll(".example").forEach(button => {
+  button.addEventListener("click", () => {
+    promptBox.value = button.textContent.trim();
+    promptBox.focus();
+  });
+});
+
+function getDimensions() {
+  const ratio = document.getElementById("ratio").value;
+  const size = document.getElementById("quality").value;
+
+  const base = size === "large" ? 768 : 512;
+
+  if (ratio === "16:9") {
+    return {
+      width: base,
+      height: Math.round(base * 9 / 16)
+    };
+  }
+
+  if (ratio === "9:16") {
+    return {
+      width: Math.round(base * 9 / 16),
+      height: base
+    };
+  }
+
+  return {
+    width: base,
+    height: base
+  };
+}
+
+async function generateImage() {
+  if (currentMode !== "image") return;
+
+  const prompt = promptBox.value.trim();
+
+  if (!prompt) {
+    statusBox.textContent =
+      "Please describe the image you want to create.";
+
+    promptBox.focus();
+    return;
+  }
+
+  if (Date.now() < getNextAllowed()) {
+    updateCooldown();
+    return;
+  }
+
+  generateButton.disabled = true;
+  generateButton.textContent = "CAESAR IS CREATING...";
+
+  result.style.display = "none";
+
+  statusBox.textContent =
+    "Connecting to Pollinations. Your image is being created...";
+
+  startCooldown();
+
+  const dimensions = getDimensions();
+
+  const imageURL =
+    "https://image.pollinations.ai/prompt/" +
+    encodeURIComponent(prompt) +
+    "?width=" + dimensions.width +
+    "&height=" + dimensions.height +
+    "&seed=" + Math.floor(Math.random() * 1000000000);
+
+  try {
+    const response = await fetch(imageURL);
+
+    if (!response.ok) {
+      if (response.status === 402) {
+        throw new Error(
+          "Free image limit reached. Please wait before trying again."
+        );
+      }
+
+      if (response.status === 429) {
+        throw new Error(
+          "Pollinations is receiving too many requests. Please try again later."
+        );
+      }
+
+      throw new Error(
+        "Pollinations returned an error: HTTP " + response.status
+      );
+    }
+
+    const contentType =
+      response.headers.get("content-type") || "";
+
+    if (!contentType.startsWith("image/")) {
+      throw new Error(
+        "The image service did not return a valid image."
+      );
+    }
+
+    const blob = await response.blob();
+
+    const imageObjectURL = URL.createObjectURL(blob);
+
+    generatedImage.src = imageObjectURL;
+    downloadButton.href = imageObjectURL;
+    downloadButton.download = "CAESAR-Creation.jpg";
+
+    result.style.display = "block";
+
+    statusBox.textContent =
+      "Image successfully generated by CAESAR using Pollinations.";
+
+  } catch (error) {
+    console.error("CAESAR Pollinations error:", error);
+
+    statusBox.textContent =
+      "Generation failed: " + error.message +
+      " Please check your connection and try again when available.";
+  }
+}
+
+generateButton.addEventListener("click", generateImage);
+
+updateCooldown();
+</script>
+
+</body>
+</html>cribe the voice transformation you want. Voice engine is not connected yet."
   }
 };
 
