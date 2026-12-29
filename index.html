@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="theme-color" content="#080808">
+<meta name="description" content="CAESAR COMMAND — The Empire of Builders. Think. Create. Execute.">
+
 <title>CAESAR COMMAND | Empire of Builders</title>
+
+<!-- Android PWA -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/caesar-icon-192.png">
+<link rel="apple-touch-icon" href="./icons/caesar-icon-192.png">
 
 <style>
 :root {
@@ -112,239 +120,18 @@ nav a:hover { color: var(--gold); }
     text-decoration: none;
     font-weight: bold;
     border-radius: 3px;
+    border: none;
+    cursor: pointer;
 }
 
 .button:hover { background: #f0cc78; }
 
-section {
-    padding: 75px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.section-title h2 {
-    color: var(--gold);
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.section-title p {
-    color: var(--muted);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.card {
-    background: var(--panel);
-    border: 1px solid #302819;
-    padding: 28px;
-    border-radius: 5px;
-}
-
-.card h3 {
-    color: var(--gold);
-    margin-bottom: 12px;
-}
-
-.card p { color: var(--muted); }
-
-.card a {
-    display: inline-block;
-    margin-top: 18px;
-    color: var(--gold);
-    text-decoration: none;
-}
-
-.mission {
-    text-align: center;
-    background: #101010;
-}
-
-.mission h2 {
-    color: var(--gold);
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.mission p {
-    max-width: 700px;
-    margin: auto;
-    color: var(--muted);
-}
-
-footer {
-    padding: 30px 7%;
-    text-align: center;
-    color: #777;
-    border-top: 1px solid #29231a;
-    font-size: 13px;
-}
-
-@media(max-width: 750px) {
-    header { flex-wrap: wrap; }
-
-    .menu-button { display: block; }
-
-    nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        padding-top: 20px;
-    }
-
-    nav.active { display: flex; }
-
-    .grid { grid-template-columns: 1fr; }
-
-    .hero { min-height: 70vh; }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <div class="logo">CAESAR</div>
-
-    <button class="menu-button" onclick="toggleMenu()">☰</button>
-
-    <nav id="navigation">
-        <a href="#home" onclick="closeMenu()">Home</a>
-        <a href="#brain" onclick="closeMenu()">AI Brain</a>
-        <a href="#builders" onclick="closeMenu()">Builders Hub</a>
-        <a href="#opportunities" onclick="closeMenu()">Opportunities</a>
-        <a href="#academy" onclick="closeMenu()">Academy</a>
-    </nav>
-</header>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="CAESAR COMMAND — An ecosystem for thinkers, creators and innovators.">
-<title>CAESAR COMMAND | Empire of Builders</title>
-
-<style>
-:root {
-    --gold: #d6ad55;
-    --black: #080808;
-    --panel: #121212;
-    --text: #f5f1e8;
-    --muted: #aaa49a;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    background: var(--black);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 7%;
-    border-bottom: 1px solid #29231a;
-    position: sticky;
-    top: 0;
-    background: rgba(8,8,8,.96);
-    z-index: 10;
-}
-
-.logo {
-    color: var(--gold);
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 3px;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-}
-
-nav a {
-    color: #ddd;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover { color: var(--gold); }
-
-.menu-button {
+.install-button {
+    margin-top: 15px;
     display: none;
-    background: none;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-    padding: 8px 12px;
-    font-size: 18px;
 }
 
-.hero {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 80px 7%;
-    background: radial-gradient(ellipse at center, #211a0c 0%, #080808 65%);
-}
-
-.eyebrow {
-    color: var(--gold);
-    letter-spacing: 5px;
-    font-size: 12px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 8vw, 82px);
-    line-height: 1.1;
-    margin-bottom: 20px;
-}
-
-.hero h1 span { color: var(--gold); }
-
-.hero p {
-    max-width: 620px;
-    color: var(--muted);
-    font-size: 17px;
-    margin-bottom: 30px;
-}
-
-.button {
-    display: inline-block;
-    padding: 13px 25px;
-    background: var(--gold);
-    color: #090909;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 3px;
-}
-
-.button:hover { background: #f0cc78; }
-
-section {
-    padding: 75px 7%;
-}
+section { padding: 75px 7%; }
 
 .section-title {
     text-align: center;
@@ -357,9 +144,7 @@ section {
     margin-bottom: 10px;
 }
 
-.section-title p {
-    color: var(--muted);
-}
+.section-title p { color: var(--muted); }
 
 .grid {
     display: grid;
@@ -439,7 +224,8 @@ footer {
 <header>
     <div class="logo">CAESAR</div>
 
-    <button class="menu-button" onclick="toggleMenu()">☰</button>
+    <button class="menu-button"
+    onclick="toggleMenu()">☰</button>
 
     <nav id="navigation">
         <a href="#home" onclick="closeMenu()">Home</a>
@@ -455,7 +241,8 @@ footer {
 <section class="hero" id="home">
     <div class="eyebrow">THE FUTURE BELONGS TO BUILDERS</div>
 
-    <h1>WELCOME TO<br><span>CAESAR COMMAND</span></h1>
+    <h1>WELCOME TO<br>
+    <span>CAESAR COMMAND</span></h1>
 
     <p>
         An ecosystem for thinkers, creators and innovators.
@@ -464,9 +251,12 @@ footer {
     </p>
 
     <a href="#brain" class="button">ENTER COMMAND</a>
-</section>
 
-<!-- UPDATED AI BRAIN SECTION -->
+    <button id="installButton"
+    class="button install-button">
+        INSTALL CAESAR APP
+    </button>
+</section>
 
 <section id="brain">
     <div class="section-title">
@@ -476,6 +266,7 @@ footer {
 
     <div class="card" style="text-align:center; max-width:650px; margin:auto;">
         <h3>CAESAR AI</h3>
+
         <p>
             Your intelligent companion for developing ideas,
             building projects, exploring technology and solving problems.
@@ -561,6 +352,7 @@ footer {
 
 <section class="mission">
     <h2>THE EMPIRE OF BUILDERS</h2>
+
     <p>
         We believe power is not declared.
         It is demonstrated through what you build.
@@ -577,12 +369,51 @@ footer {
 
 <script>
 function toggleMenu() {
-    document.getElementById("navigation").classList.toggle("active");
+    document.getElementById("navigation")
+    .classList.toggle("active");
 }
 
 function closeMenu() {
-    document.getElementById("navigation").classList.remove("active");
+    document.getElementById("navigation")
+    .classList.remove("active");
 }
+
+// Register CAESAR service worker
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error(
+            "Service worker error:", error
+        ));
+    });
+}
+
+// Install CAESAR COMMAND
+let installPrompt;
+
+const installButton =
+document.getElementById("installButton");
+
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.style.display = "inline-block";
+});
+
+installButton.addEventListener("click", async () => {
+    if (!installPrompt) return;
+
+    installPrompt.prompt();
+
+    await installPrompt.userChoice;
+
+    installPrompt = null;
+    installButton.style.display = "none";
+});
+
+window.addEventListener("appinstalled", () => {
+    installButton.style.display = "none";
+});
 </script>
 
 </body>
