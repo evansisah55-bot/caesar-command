@@ -1,0 +1,665 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>PROJECT FORGE | CAESAR COMMAND</title><style>
+:root {
+    --bg:#080808;
+    --panel:#121212;
+    --gold:#d6ad55;
+    --light:#ffe2a0;
+    --blue:#00c8ff;
+    --red:#a51e32;
+    --text:#f4f0e8;
+    --muted:#99938a;
+    --border:rgba(214,173,85,.23);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    background:
+    radial-gradient(ellipse at top,#211a0d,transparent 45%),
+    var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    padding-bottom:45px;
+}
+
+header {
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--border);
+    background:#090909;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo {
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--gold);
+    border-radius:10px;
+    color:var(--gold);
+    font-size:23px;
+}
+
+.brand h2 {
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+.brand p {
+    color:var(--muted);
+    font-size:9px;
+    margin-top:4px;
+    letter-spacing:1px;
+}
+
+.back {
+    color:var(--gold);
+    font-size:11px;
+}
+
+main {
+    max-width:850px;
+    margin:auto;
+    padding:30px 6%;
+}
+
+.hero {
+    text-align:center;
+    padding:35px 0;
+}
+
+.eyebrow {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+.hero h1 {
+    font-size:clamp(28px,7vw,45px);
+    letter-spacing:2px;
+}
+
+.hero h1 span {
+    color:var(--gold);
+}
+
+.hero p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    max-width:500px;
+    margin:15px auto 0;
+}
+
+.overview {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.stat {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:17px 8px;
+    text-align:center;
+}
+
+.stat strong {
+    display:block;
+    color:var(--gold);
+    font-size:24px;
+    margin-bottom:6px;
+}
+
+.stat small {
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+.section-title {
+    font-size:14px;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.form-box {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:30px;
+}
+
+label {
+    display:block;
+    color:var(--gold);
+    font-size:11px;
+    margin:15px 0 7px;
+}
+
+input,textarea,select {
+    width:100%;
+    background:#090909;
+    border:1px solid #333;
+    border-radius:6px;
+    padding:12px;
+    color:white;
+    outline:none;
+    font-family:Arial,sans-serif;
+    font-size:12px;
+}
+
+input:focus,textarea:focus,select:focus {
+    border-color:var(--gold);
+}
+
+textarea {
+    min-height:85px;
+    resize:vertical;
+}
+
+button {
+    cursor:pointer;
+    font-family:Arial,sans-serif;
+}
+
+.create-btn {
+    margin-top:18px;
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:6px;
+    background:linear-gradient(135deg,#a77b2c,#f0d18a);
+    color:#111;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.project-card {
+    background:
+    linear-gradient(145deg,rgba(214,173,85,.06),transparent),
+    var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:14px;
+}
+
+.project-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+}
+
+.project-card h3 {
+    font-size:15px;
+    margin-bottom:7px;
+}
+
+.project-description {
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+    margin:12px 0;
+}
+
+.badge {
+    font-size:9px;
+    padding:6px 8px;
+    border-radius:5px;
+    color:var(--gold);
+    border:1px solid var(--border);
+    white-space:nowrap;
+}
+
+.progress-info {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:10px;
+    margin:17px 0 8px;
+}
+
+.progress-track {
+    height:7px;
+    background:#292929;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress-fill {
+    height:100%;
+    background:linear-gradient(90deg,#9b7025,#ffe2a0);
+    border-radius:10px;
+}
+
+.milestones {
+    margin-top:18px;
+    border-top:1px solid #29251d;
+    padding-top:14px;
+}
+
+.milestones h4 {
+    font-size:11px;
+    color:var(--gold);
+    margin-bottom:12px;
+}
+
+.milestone {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:10px 0;
+    font-size:11px;
+    color:#c9c3b9;
+}
+
+.milestone input {
+    width:16px;
+    height:16px;
+    accent-color:var(--gold);
+}
+
+.milestone.done span {
+    text-decoration:line-through;
+    color:#777;
+}
+
+.actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:17px;
+}
+
+.action-btn {
+    background:#201b11;
+    border:1px solid var(--border);
+    color:var(--gold);
+    padding:9px 11px;
+    border-radius:5px;
+    font-size:10px;
+}
+
+.delete-btn {
+    background:#211013;
+    border-color:rgba(165,30,50,.4);
+    color:#ff8797;
+}
+
+.empty {
+    text-align:center;
+    color:var(--muted);
+    background:var(--panel);
+    padding:30px 15px;
+    border:1px dashed var(--border);
+    border-radius:10px;
+    font-size:12px;
+    line-height:1.7;
+}
+
+footer {
+    text-align:center;
+    color:#696258;
+    font-size:9px;
+    letter-spacing:2px;
+    padding:30px 10px;
+}
+
+@media(max-width:380px) {
+    .overview {
+        gap:6px;
+    }
+
+    .stat strong {
+        font-size:19px;
+    }
+
+    .project-top {
+        flex-direction:column;
+    }
+}
+</style></head><body><header>
+    <div class="brand">
+        <div class="logo">♛</div>
+        <div>
+            <h2>CAESAR COMMAND</h2>
+            <p>PROJECT FORGE</p>
+        </div>
+    </div><a class="back" href="index.html">← COMMAND</a>
+
+</header><main><section class="hero">
+    <div class="eyebrow">THE BUILDER'S WORKSHOP</div><h1>PROJECT <span>FORGE.</span></h1>
+
+<p>
+    Ideas are only the beginning.
+    Build a plan, establish milestones,
+    track your progress and turn your vision into reality.
+</p>
+
+</section><section class="overview">
+    <div class="stat">
+        <strong id="totalProjects">0</strong>
+        <small>PROJECTS</small>
+    </div><div class="stat">
+    <strong id="activeProjects">0</strong>
+    <small>ACTIVE</small>
+</div>
+
+<div class="stat">
+    <strong id="completedProjects">0</strong>
+    <small>COMPLETED</small>
+</div>
+
+</section><section>
+    <h2 class="section-title">CREATE A PROJECT</h2><div class="form-box">
+
+    <label for="projectName">PROJECT NAME</label>
+    <input id="projectName" placeholder="Give your project a name">
+
+    <label for="projectDescription">PROJECT DESCRIPTION</label>
+    <textarea id="projectDescription" placeholder="What are you trying to build?"></textarea>
+
+    <label for="projectGoal">MAIN GOAL</label>
+    <input id="projectGoal" placeholder="What result do you want?">
+
+    <label for="projectStatus">PROJECT STATUS</label>
+    <select id="projectStatus">
+        <option value="Planning">Planning</option>
+        <option value="Active">Active</option>
+        <option value="On Hold">On Hold</option>
+        <option value="Completed">Completed</option>
+    </select>
+
+    <label for="projectMilestones">MILESTONES</label>
+    <textarea id="projectMilestones" placeholder="Enter one milestone per line&#10;Example:&#10;Research the idea&#10;Create the prototype&#10;Launch the project"></textarea>
+
+    <button class="create-btn" onclick="createProject()">
+        + CREATE PROJECT
+    </button>
+
+</div>
+
+</section><section>
+    <h2 class="section-title">YOUR PROJECTS</h2>
+    <div id="projectList"></div>
+</section></main><footer>
+    CAESAR PROJECT FORGE<br><br>
+    THINK. CREATE. EXECUTE.
+</footer><script>
+const STORAGE_KEY = "caesar_project_forge_v1";
+
+let projects = [];
+
+try {
+    projects = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    if (!Array.isArray(projects)) {
+        projects = [];
+    }
+} catch(error) {
+    projects = [];
+}
+
+function saveProjects() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    renderProjects();
+}
+
+function createProject() {
+
+    const name = document.getElementById("projectName").value.trim();
+    const description = document.getElementById("projectDescription").value.trim();
+    const goal = document.getElementById("projectGoal").value.trim();
+    const status = document.getElementById("projectStatus").value;
+
+    const milestoneText = document.getElementById("projectMilestones").value.trim();
+
+    if (!name) {
+        alert("Please enter a project name.");
+        return;
+    }
+
+    const milestones = milestoneText
+        .split("\n")
+        .map(item => item.trim())
+        .filter(Boolean)
+        .map(item => ({
+            name:item,
+            done:false
+        }));
+
+    const project = {
+        id:Date.now().toString(),
+        name,
+        description,
+        goal,
+        status,
+        milestones,
+        created:new Date().toISOString()
+    };
+
+    projects.unshift(project);
+
+    document.getElementById("projectName").value = "";
+    document.getElementById("projectDescription").value = "";
+    document.getElementById("projectGoal").value = "";
+    document.getElementById("projectMilestones").value = "";
+    document.getElementById("projectStatus").value = "Planning";
+
+    saveProjects();
+
+    alert("Your project has been created.");
+}
+
+function toggleMilestone(projectId,index) {
+
+    const project = projects.find(p => p.id === projectId);
+
+    if (!project || !project.milestones[index]) return;
+
+    project.milestones[index].done =
+        !project.milestones[index].done;
+
+    saveProjects();
+}
+
+function updateStatus(projectId) {
+
+    const project = projects.find(p => p.id === projectId);
+
+    if (!project) return;
+
+    const statuses = ["Planning","Active","On Hold","Completed"];
+
+    const current = statuses.indexOf(project.status);
+
+    project.status = statuses[(current + 1) % statuses.length];
+
+    saveProjects();
+}
+
+function deleteProject(projectId) {
+
+    if (!confirm("Are you sure you want to delete this project?")) {
+        return;
+    }
+
+    projects = projects.filter(p => p.id !== projectId);
+
+    saveProjects();
+}
+
+function renderProjects() {
+
+    const list = document.getElementById("projectList");
+
+    document.getElementById("totalProjects").textContent =
+        projects.length;
+
+    document.getElementById("activeProjects").textContent =
+        projects.filter(p => p.status === "Active").length;
+
+    document.getElementById("completedProjects").textContent =
+        projects.filter(p => p.status === "Completed").length;
+
+    if (!projects.length) {
+
+        list.innerHTML = `
+            <div class="empty">
+                YOUR WORKSHOP IS EMPTY.<br><br>
+                Create your first project above.
+                Every great empire begins with an idea.
+            </div>
+        `;
+
+        return;
+    }
+
+    list.innerHTML = "";
+
+    projects.forEach(project => {
+
+        const total = project.milestones.length;
+
+        const completed = project.milestones.filter(
+            milestone => milestone.done
+        ).length;
+
+        const progress = total ?
+            Math.round((completed / total) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = "project-card";
+
+        const top = document.createElement("div");
+        top.className = "project-top";
+
+        const titleArea = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent = project.name;
+
+        const goal = document.createElement("div");
+        goal.style.cssText = "color:#d6ad55;font-size:10px;";
+        goal.textContent = project.goal || "No main goal added";
+
+        titleArea.append(title,goal);
+
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = project.status;
+
+        top.append(titleArea,badge);
+
+        const description = document.createElement("p");
+        description.className = "project-description";
+        description.textContent =
+            project.description || "No description added.";
+
+        const progressInfo = document.createElement("div");
+        progressInfo.className = "progress-info";
+
+        const progressLabel = document.createElement("span");
+        progressLabel.textContent = "MILESTONE PROGRESS";
+
+        const progressValue = document.createElement("span");
+        progressValue.textContent = progress + "%";
+
+        progressInfo.append(progressLabel,progressValue);
+
+        const track = document.createElement("div");
+        track.className = "progress-track";
+
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = progress + "%";
+
+        track.appendChild(fill);
+
+        card.append(top,description,progressInfo,track);
+
+        if (total) {
+
+            const milestoneArea = document.createElement("div");
+            milestoneArea.className = "milestones";
+
+            const heading = document.createElement("h4");
+            heading.textContent = "PROJECT MILESTONES";
+
+            milestoneArea.appendChild(heading);
+
+            project.milestones.forEach((milestone,index) => {
+
+                const row = document.createElement("label");
+                row.className = "milestone";
+
+                if (milestone.done) {
+                    row.classList.add("done");
+                }
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = milestone.done;
+
+                checkbox.addEventListener("change",() => {
+                    toggleMilestone(project.id,index);
+                });
+
+                const text = document.createElement("span");
+                text.textContent = milestone.name;
+
+                row.append(checkbox,text);
+                milestoneArea.appendChild(row);
+            });
+
+            card.appendChild(milestoneArea);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const statusButton = document.createElement("button");
+        statusButton.className = "action-btn";
+        statusButton.textContent = "CHANGE STATUS";
+        statusButton.onclick = () => updateStatus(project.id);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "action-btn delete-btn";
+        deleteButton.textContent = "DELETE PROJECT";
+        deleteButton.onclick = () => deleteProject(project.id);
+
+        actions.append(statusButton,deleteButton);
+        card.appendChild(actions);
+
+        list.appendChild(card);
+    });
+}
+
+renderProjects();
+</script></body>
+</html>
