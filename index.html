@@ -3,218 +3,491 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="theme-color" content="#080808">
 <meta name="description" content="CAESAR COMMAND — The Empire of Builders. Think. Create. Execute.">
 
-<title>CAESAR COMMAND | Empire of Builders</title>
+<title>CAESAR COMMAND | The Empire of Builders</title>
 
-<!-- Android PWA -->
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/caesar-icon-192.png">
 <link rel="apple-touch-icon" href="./icons/caesar-icon-192.png">
 
 <style>
-:root {
-    --gold: #d6ad55;
-    --black: #080808;
-    --panel: #121212;
-    --text: #f5f1e8;
-    --muted: #aaa49a;
+:root{
+ --gold:#d8b45c;
+ --gold-light:#ffe6a3;
+ --red:#a32238;
+ --blue:#68cfff;
+ --black:#07090d;
+ --panel:#11151d;
+ --muted:#9299a5;
+ --line:rgba(216,180,92,.24);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--black);
+ color:#f5f1e8;
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+ overflow-x:hidden;
 }
 
-html { scroll-behavior: smooth; }
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
 
-body {
-    background: var(--black);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:15px 7%;
+ background:rgba(7,9,13,.94);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(18px);
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 7%;
-    border-bottom: 1px solid #29231a;
-    position: sticky;
-    top: 0;
-    background: rgba(8,8,8,.96);
-    z-index: 10;
+.logo{
+ color:var(--gold);
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:4px;
 }
 
-.logo {
-    color: var(--gold);
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 3px;
+.logo small{
+ display:block;
+ font-size:8px;
+ letter-spacing:3px;
+ color:#9299a5;
 }
 
-nav {
-    display: flex;
-    gap: 25px;
+nav{
+ display:flex;
+ gap:24px;
+ align-items:center;
 }
 
-nav a {
-    color: #ddd;
-    text-decoration: none;
-    font-size: 14px;
+nav a{
+ color:#c5c7cc;
+ font-size:12px;
+ transition:.25s;
 }
 
-nav a:hover { color: var(--gold); }
+nav a:hover{color:var(--gold)}
 
-.menu-button {
-    display: none;
-    background: none;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-    padding: 8px 12px;
-    font-size: 18px;
+.menu-button{
+ display:none;
+ background:#11151d;
+ color:var(--gold);
+ border:1px solid var(--line);
+ padding:8px 13px;
+ border-radius:7px;
 }
 
-.hero {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 80px 7%;
-    background: radial-gradient(ellipse at center, #211a0c 0%, #080808 65%);
+.hero{
+ min-height:760px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:55px 18px 80px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 35%,rgba(116,67,23,.23),transparent 40%),
+ radial-gradient(ellipse at 50% 75%,rgba(126,20,43,.13),transparent 45%),
+ #07090d;
 }
 
-.eyebrow {
-    color: var(--gold);
-    letter-spacing: 5px;
-    font-size: 12px;
-    margin-bottom: 20px;
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ opacity:.18;
+ background-image:
+ linear-gradient(rgba(216,180,92,.1) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(216,180,92,.1) 1px,transparent 1px);
+ background-size:45px 45px;
+ mask-image:linear-gradient(to bottom,transparent,black,transparent);
 }
 
-.hero h1 {
-    font-size: clamp(42px, 8vw, 82px);
-    line-height: 1.1;
-    margin-bottom: 20px;
+.hero-content{position:relative;z-index:2}
+
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:5px;
+ margin-bottom:8px;
 }
 
-.hero h1 span { color: var(--gold); }
-
-.hero p {
-    max-width: 620px;
-    color: var(--muted);
-    font-size: 17px;
-    margin-bottom: 30px;
+.holo{
+ width:260px;
+ height:260px;
+ position:relative;
+ margin:0 auto 15px;
+ display:grid;
+ place-items:center;
 }
 
-.button {
-    display: inline-block;
-    padding: 13px 25px;
-    background: var(--gold);
-    color: #090909;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 3px;
-    border: none;
-    cursor: pointer;
+.holo-ring{
+ position:absolute;
+ border:1px solid rgba(216,180,92,.6);
+ border-radius:50%;
+ inset:10px;
+ animation:rotate 15s linear infinite;
 }
 
-.button:hover { background: #f0cc78; }
-
-.install-button {
-    margin-top: 15px;
-    display: none;
+.holo-ring:before,.holo-ring:after{
+ content:"";
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:var(--gold-light);
+ box-shadow:0 0 15px var(--gold);
+ top:20px;
+ left:40px;
 }
 
-section { padding: 75px 7%; }
-
-.section-title {
-    text-align: center;
-    margin-bottom: 40px;
+.holo-ring:after{
+ top:auto;
+ left:auto;
+ bottom:20px;
+ right:40px;
 }
 
-.section-title h2 {
-    color: var(--gold);
-    font-size: 32px;
-    margin-bottom: 10px;
+.holo-ring.two{
+ inset:28px;
+ border-color:rgba(104,207,255,.45);
+ border-style:dashed;
+ animation:reverseRotate 18s linear infinite;
 }
 
-.section-title p { color: var(--muted); }
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+.holo-ring.three{
+ inset:-5px;
+ border-color:rgba(216,180,92,.2);
+ border-style:dotted;
+ animation:rotate 30s linear infinite;
 }
 
-.card {
-    background: var(--panel);
-    border: 1px solid #302819;
-    padding: 28px;
-    border-radius: 5px;
+.holo-core{
+ width:135px;
+ height:135px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at 35% 30%,#fff0bc,#b98a34 24%,#352516 55%,#08090d 80%);
+ border:1px solid #ffe2a0;
+ box-shadow:
+ 0 0 25px rgba(216,180,92,.65),
+ 0 0 75px rgba(216,180,92,.23),
+ inset 0 0 25px #ffe2a0;
+ animation:corePulse 3s ease-in-out infinite;
 }
 
-.card h3 {
-    color: var(--gold);
-    margin-bottom: 12px;
+.core-letter{
+ font-family:Georgia,serif;
+ font-size:65px;
+ font-weight:bold;
+ color:#160f08;
+ text-shadow:0 0 15px #ffe6a3;
 }
 
-.card p { color: var(--muted); }
-
-.card a {
-    display: inline-block;
-    margin-top: 18px;
-    color: var(--gold);
-    text-decoration: none;
+.scan-line{
+ position:absolute;
+ width:240px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,var(--blue),transparent);
+ animation:scan 4s ease-in-out infinite;
+ opacity:.7;
 }
 
-.mission {
-    text-align: center;
-    background: #101010;
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes reverseRotate{to{transform:rotate(-360deg)}}
+
+@keyframes corePulse{
+ 50%{
+  box-shadow:
+  0 0 40px rgba(216,180,92,.85),
+  0 0 95px rgba(216,180,92,.3),
+  inset 0 0 30px #ffe6a3;
+ }
 }
 
-.mission h2 {
-    color: var(--gold);
-    font-size: 30px;
-    margin-bottom: 15px;
+@keyframes scan{
+ 0%,100%{transform:translateY(-100px);opacity:0}
+ 50%{transform:translateY(100px);opacity:.8}
 }
 
-.mission p {
-    max-width: 700px;
-    margin: auto;
-    color: var(--muted);
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:clamp(35px,7vw,76px);
+ line-height:1.1;
+ letter-spacing:4px;
 }
 
-footer {
-    padding: 30px 7%;
-    text-align: center;
-    color: #777;
-    border-top: 1px solid #29231a;
-    font-size: 13px;
+.hero h1 span{
+ color:var(--gold);
+ text-shadow:0 0 25px rgba(216,180,92,.25);
 }
 
-@media(max-width: 750px) {
-    header { flex-wrap: wrap; }
+.hero-description{
+ color:var(--muted);
+ max-width:590px;
+ margin:20px auto 27px;
+ font-size:14px;
+}
 
-    .menu-button { display: block; }
+.launch-button{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ padding:16px 27px;
+ min-width:245px;
+ border:1px solid #ffe6a3;
+ border-radius:9px;
+ color:#171108;
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:1.5px;
+ background:linear-gradient(120deg,#ffe6a3,#c69a42,#ffe6a3);
+ background-size:200% auto;
+ box-shadow:0 0 25px rgba(216,180,92,.24);
+ animation:goldFlow 5s linear infinite;
+ transition:.25s;
+}
 
-    nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        padding-top: 20px;
-    }
+.launch-button:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 35px rgba(216,180,92,.5);
+}
 
-    nav.active { display: flex; }
+@keyframes goldFlow{
+ to{background-position:200% center}
+}
 
-    .grid { grid-template-columns: 1fr; }
+.launch-subtitle{
+ color:#727b87;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-top:12px;
+}
 
-    .hero { min-height: 70vh; }
+.install-button{
+ display:none;
+ margin-top:18px;
+ background:#11151d;
+ color:var(--gold);
+ border:1px solid var(--line);
+ padding:11px 18px;
+ border-radius:7px;
+}
+
+.pathway{
+ width:min(650px,100%);
+ margin:38px auto 0;
+ display:grid;
+ grid-template-columns:1fr auto 1fr auto 1fr;
+ align-items:center;
+ gap:9px;
+}
+
+.path-step{
+ padding:13px 5px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:rgba(16,21,30,.85);
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:1px;
+ box-shadow:0 0 15px rgba(216,180,92,.05);
+}
+
+.path-step small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:0;
+}
+
+.path-arrow{color:var(--blue)}
+
+section.content-section{padding:85px 7%}
+
+.section-title{
+ text-align:center;
+ margin-bottom:40px;
+}
+
+.section-title h2{
+ color:var(--gold);
+ font-family:Georgia,serif;
+ font-size:30px;
+ letter-spacing:2px;
+}
+
+.section-title p{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:8px;
+}
+
+.ai-section{
+ background:
+ radial-gradient(ellipse at center,rgba(108,62,23,.13),transparent 65%);
+}
+
+.ai-card{
+ max-width:700px;
+ margin:auto;
+ text-align:center;
+ padding:35px 22px;
+ background:linear-gradient(145deg,#171923,#0c0e14);
+ border:1px solid var(--line);
+ border-radius:15px;
+ box-shadow:0 15px 50px rgba(0,0,0,.3);
+}
+
+.ai-symbol{
+ font-size:35px;
+ color:var(--gold);
+ margin-bottom:12px;
+}
+
+.ai-card h3{
+ color:var(--gold-light);
+ font-family:Georgia,serif;
+ font-size:24px;
+ letter-spacing:3px;
+}
+
+.ai-card p{
+ max-width:510px;
+ margin:12px auto 23px;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.card{
+ background:linear-gradient(145deg,#151923,#0d1016);
+ border:1px solid #332a1c;
+ padding:27px;
+ border-radius:11px;
+ transition:.25s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--gold);
+ box-shadow:0 10px 30px rgba(216,180,92,.08);
+}
+
+.card-icon{
+ font-size:25px;
+ color:var(--gold);
+ margin-bottom:12px;
+}
+
+.card h3{
+ color:var(--gold-light);
+ font-size:16px;
+ margin-bottom:10px;
+}
+
+.card p{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.mission{
+ padding:90px 7%;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at center,rgba(125,24,43,.15),transparent 65%),
+ #0c0e13;
+ border-top:1px solid rgba(216,180,92,.12);
+ border-bottom:1px solid rgba(216,180,92,.12);
+}
+
+.mission h2{
+ color:var(--gold);
+ font-family:Georgia,serif;
+ font-size:30px;
+ letter-spacing:3px;
+ margin-bottom:15px;
+}
+
+.mission p{
+ max-width:680px;
+ margin:auto;
+ color:var(--muted);
+ font-size:14px;
+}
+
+footer{
+ text-align:center;
+ padding:30px 15px;
+ color:#68717d;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+@media(max-width:850px){
+ header{padding:14px 5%}
+ nav{gap:13px}
+ nav a{font-size:11px}
+ .grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:650px){
+ header{flex-wrap:wrap}
+ .menu-button{display:block}
+
+ nav{
+  display:none;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+  padding:18px 0 8px;
+  gap:17px;
+ }
+
+ nav.active{display:flex}
+ .hero{min-height:690px;padding-top:40px}
+ .holo{transform:scale(.88);margin-top:-8px;margin-bottom:-5px}
+ .hero h1{font-size:38px;letter-spacing:2px}
+ .hero-description{font-size:12px}
+ .pathway{gap:5px}
+ .path-step{font-size:9px;padding:11px 2px}
+ .path-step small{font-size:8px}
+ .path-arrow{font-size:12px}
+ section.content-section{padding:65px 6%}
+ .grid{grid-template-columns:1fr}
+ .section-title h2{font-size:25px}
+ .mission h2{font-size:24px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  scroll-behavior:auto!important;
+ }
 }
 </style>
 </head>
@@ -222,197 +495,229 @@ footer {
 <body>
 
 <header>
-    <div class="logo">CAESAR</div>
+ <a href="#home" class="logo">
+  CAESAR
+  <small>COMMAND · THE EMPIRE OF BUILDERS</small>
+ </a>
 
-    <button class="menu-button"
-    onclick="toggleMenu()">☰</button>
+ <button class="menu-button" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
 
-    <nav id="navigation">
-        <a href="#home" onclick="closeMenu()">Home</a>
-        <a href="#brain" onclick="closeMenu()">AI Brain</a>
-        <a href="#builders" onclick="closeMenu()">Builders Hub</a>
-        <a href="#opportunities" onclick="closeMenu()">Opportunities</a>
-        <a href="#academy" onclick="closeMenu()">Academy</a>
-    </nav>
+ <nav id="navigation">
+  <a href="#home" onclick="closeMenu()">Home</a>
+  <a href="#brain" onclick="closeMenu()">AI Brain</a>
+  <a href="#builders" onclick="closeMenu()">Builders Hub</a>
+  <a href="#opportunities" onclick="closeMenu()">Opportunities</a>
+  <a href="#academy" onclick="closeMenu()">Academy</a>
+ </nav>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-    <div class="eyebrow">THE FUTURE BELONGS TO BUILDERS</div>
+ <div class="hero-content">
 
-    <h1>WELCOME TO<br>
-    <span>CAESAR COMMAND</span></h1>
+  <div class="eyebrow">CENTRAL INTELLIGENCE · SYSTEM ONLINE</div>
 
-    <p>
-        An ecosystem for thinkers, creators and innovators.
-        Turn ambitious ideas into real-world projects.
-        Learn, build and create something that lasts.
-    </p>
+  <div class="holo">
+   <div class="holo-ring three"></div>
+   <div class="holo-ring"></div>
+   <div class="holo-ring two"></div>
+   <div class="scan-line"></div>
 
-    <a href="#brain" class="button">ENTER COMMAND</a>
+   <div class="holo-core">
+    <span class="core-letter">C</span>
+   </div>
+  </div>
 
-    <button id="installButton"
-    class="button install-button">
-        INSTALL CAESAR APP
-    </button>
+  <h1>WELCOME TO<br><span>CAESAR COMMAND</span></h1>
+
+  <p class="hero-description">
+   An intelligent ecosystem for thinkers, creators and innovators.
+   Transform ambitious ideas into real-world projects.
+   Learn, build and create something that lasts.
+  </p>
+
+  <a href="ai.html" class="launch-button">
+   ◈ &nbsp; LAUNCH CAESAR AI &nbsp; ➜
+  </a>
+
+  <div class="launch-subtitle">
+   YOUR PERSONAL INTELLIGENCE SYSTEM
+  </div>
+
+  <button id="installButton" class="install-button">
+   ↓ INSTALL CAESAR APP
+  </button>
+
+  <div class="pathway">
+   <div class="path-step">01 · THINK<small>Analyse ideas</small></div>
+   <div class="path-arrow">›</div>
+   <div class="path-step">02 · CREATE<small>Build solutions</small></div>
+   <div class="path-arrow">›</div>
+   <div class="path-step">03 · EXECUTE<small>Take action</small></div>
+  </div>
+
+ </div>
 </section>
 
-<section id="brain">
-    <div class="section-title">
-        <h2>THE AI BRAIN</h2>
-        <p>Meet the intelligence behind CAESAR COMMAND.</p>
-    </div>
+<section class="content-section ai-section" id="brain">
+ <div class="section-title">
+  <h2>THE AI BRAIN</h2>
+  <p>The intelligence behind CAESAR COMMAND.</p>
+ </div>
 
-    <div class="card" style="text-align:center; max-width:650px; margin:auto;">
-        <h3>CAESAR AI</h3>
+ <div class="ai-card">
+  <div class="ai-symbol">◈</div>
+  <h3>CAESAR AI</h3>
 
-        <p>
-            Your intelligent companion for developing ideas,
-            building projects, exploring technology and solving problems.
-        </p>
+  <p>
+   Your personal AI companion for developing ideas,
+   building projects, writing code, exploring technology
+   and solving problems.
+  </p>
 
-        <a href="ai.html" class="button" style="margin-top:20px;">
-            LAUNCH CAESAR AI
-        </a>
-    </div>
+  <a href="ai.html" class="launch-button">
+   ✦ &nbsp; LAUNCH CAESAR AI &nbsp; ➜
+  </a>
+ </div>
 </section>
 
-<section id="builders">
-    <div class="section-title">
-        <h2>BUILDERS HUB</h2>
-        <p>A place where ideas meet execution.</p>
-    </div>
+<section class="content-section" id="builders">
+ <div class="section-title">
+  <h2>BUILDERS HUB</h2>
+  <p>A place where ideas meet execution.</p>
+ </div>
 
-    <div class="grid">
-        <div class="card">
-            <h3>Showcase Projects</h3>
-            <p>Give your creations a place to be seen.</p>
-        </div>
+ <div class="grid">
+  <div class="card">
+   <div class="card-icon">◇</div>
+   <h3>Showcase Projects</h3>
+   <p>Give your creations a place to be seen and recognised.</p>
+  </div>
 
-        <div class="card">
-            <h3>Find Collaborators</h3>
-            <p>Connect with people who want to build meaningful things.</p>
-        </div>
+  <div class="card">
+   <div class="card-icon">⌘</div>
+   <h3>Find Collaborators</h3>
+   <p>Connect with people who want to build meaningful things.</p>
+  </div>
 
-        <div class="card">
-            <h3>Build Together</h3>
-            <p>Share knowledge, exchange ideas and grow through collaboration.</p>
-        </div>
-    </div>
+  <div class="card">
+   <div class="card-icon">◈</div>
+   <h3>Build Together</h3>
+   <p>Share knowledge, exchange ideas and grow through collaboration.</p>
+  </div>
+ </div>
 </section>
 
-<section id="opportunities">
-    <div class="section-title">
-        <h2>OPPORTUNITY CENTRE</h2>
-        <p>Discover paths towards growth and independence.</p>
-    </div>
+<section class="content-section" id="opportunities">
+ <div class="section-title">
+  <h2>OPPORTUNITY CENTRE</h2>
+  <p>Discover paths towards growth and independence.</p>
+ </div>
 
-    <div class="grid">
-        <div class="card">
-            <h3>Remote Opportunities</h3>
-            <p>Explore legitimate remote-work opportunities.</p>
-        </div>
+ <div class="grid">
+  <div class="card">
+   <div class="card-icon">◎</div>
+   <h3>Remote Opportunities</h3>
+   <p>Explore legitimate remote-work opportunities.</p>
+  </div>
 
-        <div class="card">
-            <h3>Business Opportunities</h3>
-            <p>Discover business ideas, competitions and grants.</p>
-        </div>
+  <div class="card">
+   <div class="card-icon">◉</div>
+   <h3>Business Opportunities</h3>
+   <p>Discover business ideas, competitions and grants.</p>
+  </div>
 
-        <div class="card">
-            <h3>Technology</h3>
-            <p>Explore useful tools, resources and emerging technologies.</p>
-        </div>
-    </div>
+  <div class="card">
+   <div class="card-icon">⌘</div>
+   <h3>Technology</h3>
+   <p>Explore useful tools, resources and emerging technologies.</p>
+  </div>
+ </div>
 </section>
 
-<section id="academy">
-    <div class="section-title">
-        <h2>CAESAR ACADEMY</h2>
-        <p>Knowledge is the foundation of creation.</p>
-    </div>
+<section class="content-section" id="academy">
+ <div class="section-title">
+  <h2>CAESAR ACADEMY</h2>
+  <p>Knowledge is the foundation of creation.</p>
+ </div>
 
-    <div class="grid">
-        <div class="card">
-            <h3>Artificial Intelligence</h3>
-            <p>Learn how AI works and how to use it.</p>
-        </div>
+ <div class="grid">
+  <div class="card">
+   <div class="card-icon">✧</div>
+   <h3>Artificial Intelligence</h3>
+   <p>Learn how AI works and how to use it.</p>
+  </div>
 
-        <div class="card">
-            <h3>Programming</h3>
-            <p>Develop practical software-building skills.</p>
-        </div>
+  <div class="card">
+   <div class="card-icon">⌘</div>
+   <h3>Programming</h3>
+   <p>Develop practical software-building skills.</p>
+  </div>
 
-        <div class="card">
-            <h3>Entrepreneurship</h3>
-            <p>Learn how to turn skills and ideas into businesses.</p>
-        </div>
-    </div>
+  <div class="card">
+   <div class="card-icon">◇</div>
+   <h3>Entrepreneurship</h3>
+   <p>Learn how to turn skills and ideas into businesses.</p>
+  </div>
+ </div>
 </section>
 
 <section class="mission">
-    <h2>THE EMPIRE OF BUILDERS</h2>
+ <h2>THE EMPIRE OF BUILDERS</h2>
 
-    <p>
-        We believe power is not declared.
-        It is demonstrated through what you build.
-        Our mission is to empower people to create
-        things that outlast them.
-    </p>
+ <p>
+  Power is not declared. It is demonstrated through what you build.
+  Our mission is to empower people to create things that outlast them.
+ </p>
 </section>
 
 </main>
 
 <footer>
-    <p>© 2026 CAESAR COMMAND. Built for the builders.</p>
+ © 2026 CAESAR COMMAND · ONE EMPIRE. ONE VISION. ONE LEGION.
 </footer>
 
 <script>
-function toggleMenu() {
-    document.getElementById("navigation")
-    .classList.toggle("active");
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("active");
 }
 
-function closeMenu() {
-    document.getElementById("navigation")
-    .classList.remove("active");
+function closeMenu(){
+ document.getElementById("navigation").classList.remove("active");
 }
 
 // Register CAESAR service worker
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js")
-        .catch(error => console.error(
-            "Service worker error:", error
-        ));
-    });
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+  .catch(error=>console.error("Service worker error:",error));
+ });
 }
 
 // Install CAESAR COMMAND
 let installPrompt;
 
-const installButton =
-document.getElementById("installButton");
+const installButton=document.getElementById("installButton");
 
-window.addEventListener("beforeinstallprompt", event => {
-    event.preventDefault();
-    installPrompt = event;
-    installButton.style.display = "inline-block";
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ installPrompt=event;
+ installButton.style.display="inline-block";
 });
 
-installButton.addEventListener("click", async () => {
-    if (!installPrompt) return;
+installButton.addEventListener("click",async()=>{
+ if(!installPrompt)return;
 
-    installPrompt.prompt();
+ installPrompt.prompt();
+ await installPrompt.userChoice;
 
-    await installPrompt.userChoice;
-
-    installPrompt = null;
-    installButton.style.display = "none";
+ installPrompt=null;
+ installButton.style.display="none";
 });
 
-window.addEventListener("appinstalled", () => {
-    installButton.style.display = "none";
+window.addEventListener("appinstalled",()=>{
+ installButton.style.display="none";
 });
 </script>
 
