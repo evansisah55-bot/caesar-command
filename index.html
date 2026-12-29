@@ -4,549 +4,540 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="CAESAR COMMAND — The Empire of Builders.">
+<meta name="description" content="CAESAR COMMAND — The Empire of Builders. Think. Create. Execute.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/caesar-icon-192.png">
-<title>CAESAR COMMAND | Imperial Intelligence</title>
+<title>CAESAR COMMAND | The Empire of Builders</title>
 
 <style>
 :root {
-  --black:#070707;
-  --panel:#101010;
-  --gold:#d8ad54;
-  --gold2:#f6d78c;
-  --red:#8d2029;
-  --blue:#4bbdff;
-  --muted:#858585;
-  --line:rgba(216,173,84,.19);
+    --bg: #080808;
+    --panel: #111111;
+    --gold: #d6ad55;
+    --gold-light: #ffe2a0;
+    --red: #a51e32;
+    --blue: #00c8ff;
+    --text: #f4f0e8;
+    --muted: #96918a;
+    --border: rgba(214,173,85,.22);
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  background:
-    radial-gradient(ellipse at 50% 0%,#30200d 0%,transparent 43%),
-    radial-gradient(ellipse at 100% 80%,#151027 0%,transparent 35%),
-    var(--black);
-  color:#eee;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #211b10 0%, transparent 42%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.18;
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:35px 35px;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-a {color:inherit;text-decoration:none}
-button,input {font:inherit}
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
 
 header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(7,7,7,.93);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
-  padding:15px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+    width: 100%;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,8,.92);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
 }
 
-.brand {display:flex;align-items:center;gap:11px}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-.brand-symbol {
-  width:39px;height:39px;
-  border:1px solid var(--gold);
-  border-radius:11px;
-  display:grid;place-items:center;
-  color:var(--gold2);
-  font-size:23px;
-  box-shadow:0 0 18px #d8ad5430;
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+    font-size: 25px;
+    box-shadow: 0 0 18px rgba(214,173,85,.15);
 }
 
 .brand-name {
-  font-weight:900;
-  letter-spacing:2px;
-  font-size:14px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .brand-sub {
-  color:var(--gold);
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:4px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 4px;
 }
 
 .status {
-  font-size:10px;
-  letter-spacing:1px;
-  color:#73dba2;
+    color: #7ee5a1;
+    font-size: 10px;
+    letter-spacing: 1px;
 }
 
-.status:before {
-  content:"";
-  display:inline-block;
-  width:7px;height:7px;
-  background:#54d995;
-  border-radius:50%;
-  margin-right:7px;
-  box-shadow:0 0 10px #54d995;
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #53dc87;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 9px #53dc87;
 }
 
 main {
-  width:min(1200px,92%);
-  margin:auto;
-  padding:35px 0 100px;
-}
-
-.eyebrow {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:4px;
-  text-transform:uppercase;
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px 6% 100px;
 }
 
 .hero {
-  text-align:center;
-  padding:35px 0 25px;
+    text-align: center;
+    padding: 45px 10px 35px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-size:clamp(27px,6vw,58px);
-  letter-spacing:4px;
-  margin:17px 0 10px;
-  font-weight:900;
+    font-size: clamp(29px, 7vw, 53px);
+    line-height: 1.15;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
 .hero h1 span {
-  color:var(--gold2);
-  text-shadow:0 0 30px #d8ad5445;
+    color: var(--gold);
+    text-shadow: 0 0 25px rgba(214,173,85,.25);
 }
 
-.hero p {
-  color:#aaa;
-  font-size:13px;
-  line-height:1.8;
-}
-
-.core-wrap {
-  width:245px;height:245px;
-  margin:30px auto;
-  position:relative;
-  display:grid;
-  place-items:center;
-}
-
-.orbit {
-  position:absolute;
-  border:1px solid rgba(216,173,84,.35);
-  border-radius:50%;
-  inset:8px;
-  animation:spin 18s linear infinite;
-}
-
-.orbit:before,.orbit:after {
-  content:"";
-  position:absolute;
-  width:9px;height:9px;
-  background:var(--gold2);
-  border-radius:50%;
-  box-shadow:0 0 15px var(--gold);
-}
-
-.orbit:before {top:24px;left:24px}
-.orbit:after {bottom:24px;right:24px}
-
-.orbit.two {
-  inset:25px;
-  border-color:#4bbdff55;
-  animation:spin 12s linear infinite reverse;
-}
-
-.orbit.three {
-  inset:43px;
-  border-style:dashed;
-  animation:spin 25s linear infinite;
+.hero-description {
+    max-width: 550px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 .core {
-  width:125px;height:125px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  font-size:57px;
-  font-weight:900;
-  color:var(--gold2);
-  background:radial-gradient(circle,#473014,#120d08 65%);
-  border:2px solid var(--gold);
-  box-shadow:0 0 25px #d8ad5470,
-    0 0 70px #d8ad5430,
-    inset 0 0 25px #d8ad5430;
-  animation:pulse 3s ease-in-out infinite;
+    width: 175px;
+    height: 175px;
+    margin: 35px auto 25px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,200,255,.5);
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow:
+        0 0 25px rgba(0,200,255,.12),
+        inset 0 0 30px rgba(0,200,255,.08);
+    animation: pulse 3s infinite ease-in-out;
 }
 
-@keyframes spin {to{transform:rotate(360deg)}}
+.core::before,
+.core::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(214,173,85,.4);
+    border-radius: 50%;
+}
+
+.core::before {
+    inset: 12px;
+}
+
+.core::after {
+    inset: -9px;
+    border-color: rgba(0,200,255,.25);
+}
+
+.core-letter {
+    font-size: 75px;
+    font-weight: 900;
+    color: var(--gold-light);
+    text-shadow: 0 0 25px rgba(0,200,255,.6);
+}
 
 @keyframes pulse {
-  50% {
-    box-shadow:0 0 40px #d8ad5490,
-    0 0 90px #d8ad5440,
-    inset 0 0 30px #d8ad5450;
-  }
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
 }
 
-.core-label {
-  position:absolute;
-  bottom:-13px;
-  color:var(--gold);
-  font-size:9px;
-  letter-spacing:3px;
+.primary-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #a77b2c, #f0d18a);
+    color: #100d07;
+    border: none;
+    border-radius: 7px;
+    padding: 14px 25px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    transition: .25s;
 }
 
-.launch {
-  display:inline-block;
-  margin-top:17px;
-  padding:16px 27px;
-  background:linear-gradient(110deg,#8e6223,#f4d58b,#a9792c);
-  color:#100c05;
-  border-radius:5px;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:2px;
-  box-shadow:0 0 28px #d8ad5440;
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(214,173,85,.2);
 }
 
-.section-title {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin:38px 0 16px;
-  font-size:12px;
-  letter-spacing:2px;
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 35px 0 18px;
 }
 
-.section-title:after {
-  content:"";
-  height:1px;
-  flex:1;
-  background:var(--line);
+.section-heading h2 {
+    font-size: 15px;
+    letter-spacing: 2px;
 }
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-
-.panel {
-  background:linear-gradient(145deg,#171717,#0c0c0c);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:19px;
-  min-height:125px;
-  position:relative;
-  overflow:hidden;
-  transition:.25s;
-}
-
-.panel:active {
-  transform:scale(.98);
-  border-color:var(--gold);
-}
-
-.panel-icon {
-  font-size:23px;
-  margin-bottom:13px;
-}
-
-.panel h3 {
-  font-size:13px;
-  letter-spacing:1px;
-  margin-bottom:8px;
-}
-
-.panel p {
-  font-size:11px;
-  color:#929292;
-  line-height:1.6;
-}
-
-.panel.featured {
-  border-color:#d8ad5470;
-  background:linear-gradient(140deg,#30200e,#11100e 70%);
-}
-
-.arrow {
-  color:var(--gold);
-  position:absolute;
-  right:17px;
-  top:18px;
+.section-heading span {
+    color: var(--gold);
+    font-size: 10px;
 }
 
 .stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:15px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
 }
 
-.stat {
-  text-align:center;
-  background:#101010;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:15px 5px;
+.stat-card {
+    background: linear-gradient(145deg,#171717,#0d0d0d);
+    border: 1px solid var(--border);
+    padding: 17px 10px;
+    border-radius: 10px;
+    text-align: center;
 }
 
-.stat strong {
-  display:block;
-  color:var(--gold2);
-  font-size:17px;
+.stat-number {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 6px;
 }
 
-.stat small {
-  display:block;
-  color:#888;
-  font-size:9px;
-  letter-spacing:1px;
-  margin-top:6px;
+.stat-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.environments {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.panel {
+    background:
+        linear-gradient(145deg,rgba(214,173,85,.06),transparent 55%),
+        var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    min-height: 150px;
+    transition: .25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(214,173,85,.08);
+}
+
+.panel-icon {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.panel h3 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.panel-action {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    display: block;
+}
+
+.panel.featured {
+    border-color: rgba(0,200,255,.3);
+}
+
+.panel.featured .panel-icon {
+    color: var(--blue);
+}
+
+.panel.coming {
+    opacity: .8;
 }
 
 .motto {
-  margin-top:35px;
-  text-align:center;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:25px 10px;
+    margin-top: 35px;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.motto h2 {
+    color: var(--gold-light);
+    font-size: clamp(16px,4vw,23px);
+    letter-spacing: 2px;
+    line-height: 1.5;
 }
 
 .motto p {
-  color:var(--gold2);
-  font-size:14px;
-  letter-spacing:2px;
-  line-height:1.8;
-  font-weight:bold;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 12px;
 }
 
-.motto small {
-  display:block;
-  color:#888;
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:10px;
+.workspace {
+    margin-top: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
 }
 
-footer {
-  text-align:center;
-  color:#666;
-  font-size:10px;
-  letter-spacing:1px;
-  padding:25px 0 0;
+.workspace h3 {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
 }
 
-/* COMMAND CONSOLE */
-
-#caesar-toggle {
-  position:fixed;
-  right:17px;
-  bottom:78px;
-  z-index:10000;
-  width:58px;height:58px;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  background:linear-gradient(145deg,#30200e,#090909);
-  color:var(--gold2);
-  font-size:25px;
-  box-shadow:0 0 25px #d8ad5450;
-  cursor:pointer;
+.workspace textarea {
+    width: 100%;
+    min-height: 100px;
+    background: #090909;
+    border: 1px solid #29251d;
+    color: var(--text);
+    padding: 12px;
+    border-radius: 7px;
+    resize: vertical;
+    outline: none;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-#caesar-console {
-  position:fixed;
-  right:15px;
-  bottom:145px;
-  z-index:9999;
-  width:min(365px,calc(100vw - 30px));
-  background:#090909;
-  border:1px solid var(--gold);
-  border-radius:13px;
-  box-shadow:0 0 40px #d8ad5440;
-  overflow:hidden;
+.workspace textarea:focus {
+    border-color: var(--gold);
 }
 
-#caesar-console[hidden] {display:none}
-
-.console-head {
-  padding:16px;
-  background:linear-gradient(100deg,#30200e,#100d08);
-  color:var(--gold2);
-  display:flex;
-  justify-content:space-between;
-  font-size:11px;
-  letter-spacing:2px;
+.workspace button {
+    margin-top: 10px;
+    padding: 10px 17px;
+    background: #211b10;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 10px;
+    letter-spacing: 1px;
 }
 
-.console-head button {
-  background:none;
-  border:0;
-  color:white;
-  font-size:20px;
+.console-button {
+    position: fixed;
+    right: 18px;
+    bottom: 85px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: #17130b;
+    color: var(--gold-light);
+    font-size: 21px;
+    z-index: 150;
+    box-shadow: 0 0 20px rgba(214,173,85,.18);
 }
 
-.console-body {padding:15px}
-
-#caesar-output {
-  height:155px;
-  overflow-y:auto;
-  color:#ccc;
-  font-size:12px;
-  line-height:1.8;
-  margin-bottom:12px;
-  overflow-wrap:anywhere;
+.console {
+    display: none;
+    position: fixed;
+    right: 15px;
+    bottom: 145px;
+    width: min(330px, calc(100% - 30px));
+    background: #101010;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px;
+    z-index: 150;
+    box-shadow: 0 10px 40px #000;
 }
 
-#caesar-output .system {color:var(--gold2)}
-#caesar-output .success {color:#70dba0}
-#caesar-output .error {color:#ff7777}
-
-#caesar-input {
-  width:100%;
-  padding:13px;
-  background:#171717;
-  border:1px solid #55401f;
-  border-radius:6px;
-  color:white;
-  outline:none;
+.console.open {
+    display: block;
 }
 
-#caesar-input:focus {border-color:var(--gold)}
-
-#caesar-run {
-  width:100%;
-  margin-top:9px;
-  padding:13px;
-  border:0;
-  border-radius:5px;
-  background:linear-gradient(100deg,#9b6a24,#f1d18a);
-  color:#100b04;
-  font-weight:bold;
-  letter-spacing:2px;
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 12px;
 }
 
-/* PERSONAL NOTES */
-
-#notes-panel {
-  position:fixed;
-  inset:0;
-  z-index:10001;
-  background:#000b;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+.console-header button {
+    color: var(--muted);
+    background: none;
+    border: none;
 }
 
-#notes-panel.open {display:flex}
-
-.notes-box {
-  width:min(450px,100%);
-  background:#101010;
-  border:1px solid var(--gold);
-  border-radius:12px;
-  padding:20px;
-  box-shadow:0 0 40px #d8ad5430;
+.console-output {
+    min-height: 90px;
+    max-height: 150px;
+    overflow-y: auto;
+    color: #b9b9b9;
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
 }
 
-.notes-box h3 {
-  color:var(--gold2);
-  letter-spacing:2px;
-  margin-bottom:15px;
+.console-input {
+    display: flex;
+    gap: 6px;
 }
 
-#notes-text {
-  width:100%;
-  height:180px;
-  background:#080808;
-  color:white;
-  border:1px solid var(--line);
-  border-radius:7px;
-  padding:12px;
-  resize:vertical;
+.console-input input {
+    min-width: 0;
+    flex: 1;
+    background: #080808;
+    border: 1px solid #333;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    outline: none;
 }
 
-.notes-actions {
-  display:flex;
-  gap:10px;
-  margin-top:12px;
-}
-
-.notes-actions button {
-  flex:1;
-  padding:12px;
-  border:1px solid var(--gold);
-  background:#17120a;
-  color:var(--gold2);
-  border-radius:5px;
+.console-input button {
+    background: var(--gold);
+    color: #111;
+    border: none;
+    padding: 0 13px;
+    border-radius: 5px;
+    font-weight: bold;
 }
 
 .bottom-nav {
-  position:fixed;
-  bottom:0;
-  left:0;right:0;
-  z-index:20;
-  display:flex;
-  justify-content:space-around;
-  background:rgba(8,8,8,.96);
-  border-top:1px solid var(--line);
-  padding:12px 5px calc(12px + env(safe-area-inset-bottom));
-  backdrop-filter:blur(15px);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: rgba(9,9,9,.96);
+    border-top: 1px solid var(--border);
+    padding: 12px 4px;
+    z-index: 120;
+    backdrop-filter: blur(12px);
 }
 
 .bottom-nav a {
-  text-align:center;
-  color:#999;
-  font-size:9px;
+    color: var(--muted);
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: .5px;
 }
 
-.bottom-nav span {
-  display:block;
-  font-size:19px;
-  margin-bottom:5px;
+.bottom-nav a span {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 5px;
 }
 
-.bottom-nav a:first-child {color:var(--gold2)}
-
-@media(min-width:750px) {
-  main {padding-top:55px}
-  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .core-wrap {width:290px;height:290px}
-  .core {width:145px;height:145px}
-  .bottom-nav {display:none}
-  #caesar-toggle {bottom:25px}
-  #caesar-console {bottom:95px}
+.bottom-nav a.active {
+    color: var(--gold);
 }
 
-@media(max-width:360px) {
-  .grid {gap:8px}
-  .panel {padding:13px}
-  .hero h1 {letter-spacing:2px}
+footer {
+    text-align: center;
+    padding: 30px 10px 15px;
+    color: #625d54;
+    font-size: 9px;
+    letter-spacing: 1px;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
+@media (min-width: 700px) {
+    main {
+        padding-top: 35px;
+    }
+
+    .environments {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .hero {
+        padding-top: 65px;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand-name {
+        font-size: 12px;
+    }
+
+    .status {
+        font-size: 8px;
+    }
+
+    .panel {
+        padding: 15px 12px;
+    }
+
+    .panel h3 {
+        font-size: 11px;
+    }
 }
 </style>
 </head>
@@ -554,309 +545,318 @@ footer {
 <body>
 
 <header>
-  <div class="brand">
-    <div class="brand-symbol">♛</div>
-    <div>
-      <div class="brand-name">CAESAR</div>
-      <div class="brand-sub">COMMAND SYSTEM</div>
+    <div class="brand">
+        <div class="brand-icon">♛</div>
+        <div>
+            <div class="brand-name">CAESAR COMMAND</div>
+            <div class="brand-sub">THE EMPIRE OF BUILDERS</div>
+        </div>
     </div>
-  </div>
-  <div class="status" id="system-status">SYSTEM ONLINE</div>
+
+    <div class="status">SYSTEM ONLINE</div>
 </header>
 
 <main>
 
-<section class="hero">
-  <div class="eyebrow">Imperial Intelligence Network</div>
-  <h1>WELCOME TO<br><span>THE COMMAND</span></h1>
-  <p>The Empire of Builders.<br>One vision. Endless possibilities.</p>
+    <section class="hero">
+        <div class="eyebrow">WELCOME TO THE COMMAND</div>
 
-  <div class="core-wrap">
-    <div class="orbit"></div>
-    <div class="orbit two"></div>
-    <div class="orbit three"></div>
-    <div class="core">C</div>
-    <div class="core-label">CAESAR INTELLIGENCE CORE</div>
-  </div>
+        <h1>THE EMPIRE OF <span>BUILDERS.</span></h1>
 
-  <a class="launch" href="ai.html">◈ ENTER CAESAR AI ➜</a>
-</section>
+        <p class="hero-description">
+            One vision. Endless possibilities.
+            A command centre for thinkers, creators,
+            innovators and people determined to build something extraordinary.
+        </p>
 
-<section>
-  <div class="section-title">◈ COMMAND OVERVIEW</div>
+        <div class="core">
+            <div class="core-letter">C</div>
+        </div>
 
-  <div class="stats">
-    <div class="stat">
-      <strong id="clock">--:--</strong>
-      <small>LOCAL TIME</small>
-    </div>
-    <div class="stat">
-      <strong>05</strong>
-      <small>ENVIRONMENTS</small>
-    </div>
-    <div class="stat">
-      <strong id="network-state">ONLINE</strong>
-      <small>NETWORK</small>
-    </div>
-  </div>
-</section>
+        <a href="ai.html" class="primary-button">
+            ACTIVATE CAESAR AI →
+        </a>
+    </section>
 
-<section>
-  <div class="section-title">◈ IMPERIAL ENVIRONMENTS</div>
+    <section>
+        <div class="section-heading">
+            <h2>COMMAND OVERVIEW</h2>
+            <span>LIVE DASHBOARD</span>
+        </div>
 
-  <div class="grid">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">05</div>
+                <div class="stat-label">ENVIRONMENTS</div>
+            </div>
 
-    <a href="ai.html" class="panel featured">
-      <span class="arrow">↗</span>
-      <div class="panel-icon">◉</div>
-      <h3>CAESAR AI</h3>
-      <p>Your central intelligence. Think, create and execute ideas.</p>
-    </a>
+            <div class="stat-card">
+                <div class="stat-number" id="clock">--:--</div>
+                <div class="stat-label">LOCAL TIME</div>
+            </div>
 
-    <a href="#legion" class="panel">
-      <span class="arrow">↗</span>
-      <div class="panel-icon">♜</div>
-      <h3>THE LEGION</h3>
-      <p>The builders' network. Connect and collaborate.</p>
-    </a>
+            <div class="stat-card">
+                <div class="stat-number" id="connection">--</div>
+                <div class="stat-label">NETWORK</div>
+            </div>
+        </div>
+    </section>
 
-    <a href="#discovery" class="panel">
-      <span class="arrow">↗</span>
-      <div class="panel-icon">⌕</div>
-      <h3>DISCOVERY</h3>
-      <p>Explore opportunities, ideas and resources.</p>
-    </a>
+    <section>
+        <div class="section-heading">
+            <h2>IMPERIAL ENVIRONMENTS</h2>
+            <span>EXPLORE THE EMPIRE</span>
+        </div>
 
-    <a href="#academy" class="panel">
-      <span class="arrow">↗</span>
-      <div class="panel-icon">⌬</div>
-      <h3>ACADEMY</h3>
-      <p>Develop skills and expand your knowledge.</p>
-    </a>
+        <div class="environments">
 
-    <a href="#projects" class="panel">
-      <span class="arrow">↗</span>
-      <div class="panel-icon">◇</div>
-      <h3>PROJECT FORGE</h3>
-      <p>Turn concepts into structured projects.</p>
-    </a>
+            <a href="ai.html" class="panel featured">
+                <div class="panel-icon">◈</div>
+                <h3>CAESAR AI</h3>
+                <p>Your intelligent assistant for thinking, planning, creating and solving problems.</p>
+                <span class="panel-action">ENTER INTELLIGENCE →</span>
+            </a>
 
-  </div>
-</section>
+            <a href="legion.html" class="panel">
+                <div class="panel-icon">⚔</div>
+                <h3>THE LEGION</h3>
+                <p>A place for builders to showcase projects, discover skills and connect.</p>
+                <span class="panel-action">ENTER THE LEGION →</span>
+            </a>
 
-<section class="motto">
-  <p>POWER IS NOT GIVEN.<br>IT IS CLAIMED.</p>
-  <small>ONE EMPIRE. ONE VISION. ONE LEGION.</small>
-</section>
+            <a href="discover.html" class="panel">
+                <div class="panel-icon">◎</div>
+                <h3>DISCOVERY</h3>
+                <p>Explore opportunities, business concepts, resources and new possibilities.</p>
+                <span class="panel-action">EXPLORE DISCOVERY →</span>
+            </a>
 
-<footer>
-  CAESAR COMMAND © 2026<br>
-  THE EMPIRE OF BUILDERS
-</footer>
+            <a href="academy.html" class="panel">
+                <div class="panel-icon">⌘</div>
+                <h3>CAESAR ACADEMY</h3>
+                <p>Learn practical skills, develop your knowledge and become a better builder.</p>
+                <span class="panel-action">ENTER THE ACADEMY →</span>
+            </a>
+
+            <div class="panel coming">
+                <div class="panel-icon">✧</div>
+                <h3>PROJECT FORGE</h3>
+                <p>Transform ideas into structured projects, milestones and real progress.</p>
+                <span class="panel-action">UNDER CONSTRUCTION</span>
+            </div>
+
+            <div class="panel coming">
+                <div class="panel-icon">⬡</div>
+                <h3>IMPERIAL FUTURE</h3>
+                <p>A growing ecosystem of tools, intelligence and opportunities.</p>
+                <span class="panel-action">MORE FEATURES AHEAD</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="motto">
+        <h2>POWER IS NOT GIVEN.<br>IT IS CLAIMED.</h2>
+        <p>ONE EMPIRE. ONE VISION. ONE LEGION.</p>
+    </section>
+
+    <section class="workspace">
+        <h3>PERSONAL COMMAND NOTES</h3>
+        <textarea id="notes" placeholder="Write down your ideas, plans and important thoughts..."></textarea>
+        <button onclick="saveNotes()">SAVE NOTES</button>
+        <button onclick="clearNotes()">CLEAR NOTES</button>
+        <div id="noteStatus" style="color:#7ee5a1;font-size:10px;margin-top:10px;"></div>
+    </section>
+
+    <footer>
+        CAESAR COMMAND SYSTEM<br><br>
+        THINK. CREATE. EXECUTE.
+    </footer>
 
 </main>
 
+<button class="console-button" onclick="toggleConsole()" aria-label="Open command console">⌘</button>
+
+<div class="console" id="console">
+    <div class="console-header">
+        <span>CAESAR COMMAND CONSOLE</span>
+        <button onclick="toggleConsole()">✕</button>
+    </div>
+
+    <div class="console-output" id="consoleOutput">
+CAESAR SYSTEM READY.
+Type HELP to see available commands.
+    </div>
+
+    <div class="console-input">
+        <input id="commandInput" placeholder="Enter command..." onkeydown="if(event.key==='Enter') runCommand()">
+        <button onclick="runCommand()">GO</button>
+    </div>
+</div>
+
 <nav class="bottom-nav">
-  <a href="#"><span>⌂</span>COMMAND</a>
-  <a href="ai.html"><span>◉</span>AI BRAIN</a>
-  <a href="#legion"><span>♜</span>LEGION</a>
-  <a href="#discovery"><span>⌕</span>DISCOVER</a>
-  <a href="#academy"><span>⌬</span>ACADEMY</a>
+    <a href="index.html" class="active"><span>⌂</span>COMMAND</a>
+    <a href="ai.html"><span>◈</span>AI</a>
+    <a href="legion.html"><span>⚔</span>LEGION</a>
+    <a href="discover.html"><span>◎</span>DISCOVER</a>
+    <a href="academy.html"><span>⌘</span>ACADEMY</a>
 </nav>
 
-<!-- FLOATING COMMAND BUTTON -->
-
-<button id="caesar-toggle" aria-label="Open command console">⌘</button>
-
-<!-- COMMAND CONSOLE -->
-
-<div id="caesar-console" hidden>
-  <div class="console-head">
-    <span>CAESAR COMMAND CONSOLE</span>
-    <button id="console-close" aria-label="Close console">×</button>
-  </div>
-
-  <div class="console-body">
-    <div id="caesar-output">
-      <div class="system">CAESAR SYSTEM INITIALISED.</div>
-      <div>Welcome to your command interface.</div>
-      <div>Enter HELP to view commands.</div>
-    </div>
-
-    <input id="caesar-input"
-      type="text"
-      placeholder="Enter command..."
-      autocomplete="off">
-
-    <button id="caesar-run">EXECUTE COMMAND</button>
-  </div>
-</div>
-
-<!-- PERSONAL WORKSPACE -->
-
-<div id="notes-panel">
-  <div class="notes-box">
-    <h3>PERSONAL WORKSPACE</h3>
-    <textarea id="notes-text"
-      placeholder="Write your ideas, plans and notes..."></textarea>
-
-    <div class="notes-actions">
-      <button id="save-notes">SAVE NOTES</button>
-      <button id="close-notes">CLOSE</button>
-    </div>
-  </div>
-</div>
-
 <script>
-(() => {
+/* LOCAL CLOCK */
+function updateClock() {
+    const now = new Date();
 
-  const toggle = document.getElementById("caesar-toggle");
-  const consoleBox = document.getElementById("caesar-console");
-  const closeButton = document.getElementById("console-close");
-  const input = document.getElementById("caesar-input");
-  const output = document.getElementById("caesar-output");
-  const run = document.getElementById("caesar-run");
-
-  const notesPanel = document.getElementById("notes-panel");
-  const notesText = document.getElementById("notes-text");
-
-  function print(message,type="") {
-    const line = document.createElement("div");
-    line.textContent = message;
-    if(type) line.className = type;
-    output.appendChild(line);
-    output.scrollTop = output.scrollHeight;
-  }
-
-  function updateClock() {
     document.getElementById("clock").textContent =
-      new Date().toLocaleTimeString([],{
-        hour:"2-digit",
-        minute:"2-digit"
-      });
-  }
+        now.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+}
 
-  function updateNetwork() {
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* NETWORK STATUS */
+function updateConnection() {
     const online = navigator.onLine;
-    document.getElementById("network-state").textContent =
-      online ? "ONLINE" : "OFFLINE";
 
-    document.getElementById("system-status").textContent =
-      online ? "SYSTEM ONLINE" : "NETWORK OFFLINE";
-  }
+    document.getElementById("connection").textContent =
+        online ? "ONLINE" : "OFFLINE";
+}
 
-  updateClock();
-  updateNetwork();
+window.addEventListener("online", updateConnection);
+window.addEventListener("offline", updateConnection);
+updateConnection();
 
-  setInterval(updateClock,1000);
-  window.addEventListener("online",updateNetwork);
-  window.addEventListener("offline",updateNetwork);
 
-  function openNotes() {
-    notesText.value =
-      localStorage.getItem("caesar_personal_notes") || "";
+/* PERSONAL NOTES */
+const notesBox = document.getElementById("notes");
 
-    notesPanel.classList.add("open");
-  }
+notesBox.value =
+    localStorage.getItem("caesar_personal_notes") || "";
 
-  function execute() {
-    const command = input.value.trim().toUpperCase();
+function saveNotes() {
+    localStorage.setItem(
+        "caesar_personal_notes",
+        notesBox.value
+    );
 
-    if(!command) return;
+    document.getElementById("noteStatus").textContent =
+        "NOTES SAVED ON THIS DEVICE.";
+}
 
-    print("> " + command);
+function clearNotes() {
+    if (!confirm("Clear all your saved notes?")) return;
+
+    notesBox.value = "";
+    localStorage.removeItem("caesar_personal_notes");
+
+    document.getElementById("noteStatus").textContent =
+        "NOTES CLEARED.";
+}
+
+
+/* COMMAND CONSOLE */
+function toggleConsole() {
+    document.getElementById("console").classList.toggle("open");
+}
+
+function consoleWrite(message) {
+    const output = document.getElementById("consoleOutput");
+    output.textContent += "\n\n> " + message;
+    output.scrollTop = output.scrollHeight;
+}
+
+function runCommand() {
+    const input = document.getElementById("commandInput");
+    const command = input.value.trim().toLowerCase();
+
+    if (!command) return;
+
+    consoleWrite(command.toUpperCase());
+
     input.value = "";
 
-    switch(command) {
+    switch (command) {
 
-      case "HELP":
-        print("AVAILABLE COMMANDS:","system");
-        print("OPEN AI — Launch CAESAR AI");
-        print("OPEN HOME — Return to dashboard");
-        print("TIME — Display local time");
-        print("STATUS — Inspect connection");
-        print("NOTES — Open personal workspace");
-        print("CLEAR — Clear console");
-        break;
+        case "help":
+            consoleWrite(
+                "AVAILABLE COMMANDS:\n" +
+                "HOME - Open dashboard\n" +
+                "AI - Open Caesar AI\n" +
+                "LEGION - Open The Legion\n" +
+                "DISCOVER - Open Discovery\n" +
+                "ACADEMY - Open Academy\n" +
+                "TIME - Display local time\n" +
+                "STATUS - Check network status\n" +
+                "NOTES - Open personal notes\n" +
+                "CLEAR - Clear console"
+            );
+            break;
 
-      case "OPEN AI":
-        print("Opening CAESAR AI...","success");
-        setTimeout(() => {
-          window.location.href="ai.html";
-        },400);
-        break;
+        case "home":
+            window.location.href = "index.html";
+            break;
 
-      case "OPEN HOME":
-        window.location.href="index.html";
-        break;
+        case "ai":
+            window.location.href = "ai.html";
+            break;
 
-      case "TIME":
-        print(new Date().toLocaleString());
-        break;
+        case "legion":
+            window.location.href = "legion.html";
+            break;
 
-      case "STATUS":
-        print("Network: "+(navigator.onLine?"ONLINE":"OFFLINE"));
-        print("Platform: "+navigator.platform);
-        print("Application: CAESAR COMMAND");
-        print("Console: OPERATIONAL","success");
-        break;
+        case "discover":
+        case "discovery":
+            window.location.href = "discover.html";
+            break;
 
-      case "NOTES":
-        openNotes();
-        break;
+        case "academy":
+            window.location.href = "academy.html";
+            break;
 
-      case "CLEAR":
-        output.innerHTML="";
-        print("Console cleared.","success");
-        break;
+        case "time":
+            consoleWrite(new Date().toLocaleString());
+            break;
 
-      default:
-        print("Command not recognised. Enter HELP.","error");
+        case "status":
+            consoleWrite(
+                navigator.onLine ?
+                "NETWORK CONNECTION AVAILABLE." :
+                "DEVICE IS CURRENTLY OFFLINE."
+            );
+            break;
+
+        case "notes":
+            document.querySelector(".workspace").scrollIntoView({
+                behavior: "smooth"
+            });
+            toggleConsole();
+            break;
+
+        case "clear":
+            document.getElementById("consoleOutput").textContent =
+                "CAESAR SYSTEM READY.";
+            break;
+
+        default:
+            consoleWrite(
+                "COMMAND NOT RECOGNISED. TYPE HELP."
+            );
     }
-  }
+}
 
-  toggle.addEventListener("click",() => {
-    consoleBox.hidden = !consoleBox.hidden;
 
-    if(!consoleBox.hidden) input.focus();
-  });
-
-  closeButton.addEventListener("click",() => {
-    consoleBox.hidden = true;
-  });
-
-  run.addEventListener("click",execute);
-
-  input.addEventListener("keydown",event => {
-    if(event.key==="Enter") execute();
-  });
-
-  document.getElementById("save-notes")
-    .addEventListener("click",() => {
-      localStorage.setItem(
-        "caesar_personal_notes",
-        notesText.value
-      );
-
-      notesPanel.classList.remove("open");
-      print("Personal workspace saved on this device.","success");
-      consoleBox.hidden = false;
+/* SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+            .catch(error => {
+                console.log("Service worker registration failed:", error);
+            });
     });
-
-  document.getElementById("close-notes")
-    .addEventListener("click",() => {
-      notesPanel.classList.remove("open");
-    });
-
-})();
-</script>
-
-<script>
-if("serviceWorker" in navigator) {
-  window.addEventListener("load",() => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(console.error);
-  });
 }
 </script>
 
