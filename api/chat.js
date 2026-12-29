@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     const {
       message,
       history = [],
-      lowData = true
+      mode = "balanced"
     } = req.body || {};
 
     if (!message || typeof message !== "string") {
@@ -26,8 +26,61 @@ export default async function handler(req, res) {
       });
     }
 
-    // Limit conversation history to reduce data usage.
-    const MAX_HISTORY = lowData ? 8 : 20;
+    const selectedMode = [
+      "swift",
+      "balanced",
+      "deep",
+      "research"
+    ].includes(mode) ? mode : "balanced";
+
+    // Research remains disabled until billing is approved.
+    if (selectedMode === "research") {
+      return res.status(403).json({
+        error: "Research mode is not enabled yet. Google Search grounding may require paid API billing. Your other intelligence modes remain available."
+      });
+    }
+
+    const modeSettings = {
+      swift: {
+        maxHistory: 4,
+        maxOutputTokens: 400,
+        temperature: 0.5,
+        instruction: `
+Respond quickly and concisely.
+Prioritise direct answers.
+Use minimal unnecessary explanation.
+Keep responses short unless detail is requested.
+`
+      },
+
+      balanced: {
+        maxHistory: 8,
+        maxOutputTokens: 1000,
+        temperature: 0.7,
+        instruction: `
+Provide balanced, useful and practical answers.
+Explain important points clearly.
+Use headings and lists when helpful.
+Avoid unnecessary repetition.
+`
+      },
+
+      deep: {
+        maxHistory: 16,
+        maxOutputTokens: 1800,
+        temperature: 0.7,
+        instruction: `
+Handle complex questions carefully.
+Break problems into logical stages.
+Compare relevant possibilities.
+Explain assumptions, limitations and trade-offs.
+Provide detailed, practical conclusions.
+Do not pretend to have performed external research.
+`
+      }
+    };
+
+    const settings = modeSettings[selectedMode];
 
     const validHistory = Array.isArray(history)
       ? history.filter(item =>
@@ -35,7 +88,7 @@ export default async function handler(req, res) {
           (item.role === "user" || item.role === "model") &&
           Array.isArray(item.parts) &&
           typeof item.parts[0]?.text === "string"
-        ).slice(-MAX_HISTORY)
+        ).slice(-settings.maxHistory)
       : [];
 
     const contents = validHistory.map(item => ({
@@ -64,21 +117,21 @@ Your capabilities include:
 - Software development and debugging.
 - Project planning and execution.
 - Education and explanations.
-- Research and problem solving.
+- Research guidance and problem solving.
 - Creative thinking and innovation.
 
-RULES:
+CURRENT INTELLIGENCE MODE: ${selectedMode.toUpperCase()}
 
+${settings.instruction}
+
+RULES:
 1. Give accurate and useful answers.
-2. Be clear and direct.
-3. Avoid unnecessary repetition.
-4. Use headings and lists when useful.
-5. Respect the user's budget and limitations.
-6. Never invent facts or pretend to have performed actions.
-7. Use the available conversation history to maintain context.
-8. Keep answers concise unless the user requests detail.
-9. Explain difficult concepts simply.
-10. Never guarantee financial returns.
+2. Never invent facts or pretend to have performed actions.
+3. Use conversation history to maintain context.
+4. Respect the user's budget and limitations.
+5. Never guarantee financial returns.
+6. Explain difficult concepts simply.
+7. Be honest about uncertainty and limitations.
 
 Your purpose is to help people turn ideas into working projects.
 `;
@@ -88,23 +141,19 @@ Your purpose is to help people turn ideas into working projects.
       encodeURIComponent(apiKey),
       {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json"
         },
-
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
               text: systemPrompt
             }]
           },
-
           contents,
-
           generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: lowData ? 700 : 1500
+            temperature: settings.temperature,
+            maxOutputTokens: settings.maxOutputTokens
           }
         })
       }
@@ -130,7 +179,8 @@ Your purpose is to help people turn ideas into working projects.
     }
 
     return res.status(200).json({
-      reply
+      reply,
+      mode: selectedMode
     });
 
   } catch (error) {
