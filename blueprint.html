@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>IMPERIAL BLUEPRINT | CAESAR COMMAND</title><style>
+:root {
+    --bg:#080808;
+    --panel:#121212;
+    --gold:#d6ad55;
+    --light:#ffe5a6;
+    --red:#a51e32;
+    --blue:#00c8ff;
+    --text:#f4f0e8;
+    --muted:#99938a;
+    --border:rgba(214,173,85,.23);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:
+        radial-gradient(ellipse at 50% 0%,#30200b 0%,transparent 40%),
+        var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    line-height:1.6;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:17px 6%;
+    background:rgba(8,8,8,.95);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:10;
+    backdrop-filter:blur(12px);
+}
+
+.brand{display:flex;align-items:center;gap:10px}
+
+.logo{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    border-radius:10px;
+    font-size:24px;
+}
+
+.brand h2{font-size:12px;letter-spacing:2px}
+.brand p{font-size:9px;color:var(--muted);letter-spacing:1px}
+
+.back{
+    color:var(--gold);
+    text-decoration:none;
+    font-size:11px;
+}
+
+main{max-width:1000px;margin:auto;padding:25px 6%}
+
+.hero{
+    text-align:center;
+    padding:75px 10px 60px;
+    position:relative;
+}
+
+.eyebrow{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:10px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(35px,9vw,72px);
+    line-height:1.1;
+    letter-spacing:3px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero-description{
+    max-width:570px;
+    margin:20px auto;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.motto{
+    display:inline-block;
+    margin-top:20px;
+    padding:13px 20px;
+    border:1px solid var(--border);
+    background:rgba(214,173,85,.05);
+    color:var(--light);
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.section{margin:55px 0}
+
+.section-label{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:10px;
+}
+
+.section h2{
+    font-size:clamp(23px,5vw,34px);
+    margin-bottom:17px;
+    letter-spacing:1px;
+}
+
+.section-intro{
+    color:var(--muted);
+    font-size:13px;
+    max-width:650px;
+    margin-bottom:22px;
+}
+
+.panel{
+    background:linear-gradient(145deg,rgba(214,173,85,.06),transparent 60%),var(--panel);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:23px;
+}
+
+.principle{
+    border-left:3px solid var(--gold);
+    padding:15px 18px;
+    margin-top:20px;
+    background:rgba(214,173,85,.045);
+    color:var(--light);
+    font-size:14px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.module{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    transition:.25s;
+}
+
+.module:hover{
+    border-color:var(--gold);
+    transform:translateY(-3px);
+}
+
+.module-icon{
+    color:var(--gold);
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.module h3{
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.module p{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.phase{
+    position:relative;
+    padding:20px;
+    margin:15px 0;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.phase-number{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.phase h3{font-size:16px;margin:8px 0}
+
+.phase p{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.phase-status{
+    display:inline-block;
+    margin-top:13px;
+    padding:5px 9px;
+    font-size:9px;
+    letter-spacing:1px;
+    border:1px solid var(--border);
+    color:var(--gold);
+    border-radius:4px;
+}
+
+.future{
+    background:linear-gradient(135deg,rgba(165,30,50,.13),rgba(214,173,85,.08));
+    border:1px solid rgba(214,173,85,.35);
+    border-radius:13px;
+    padding:25px;
+}
+
+.future h3{color:var(--light);margin-bottom:10px}
+.future p{color:#b5afa5;font-size:12px}
+
+.warning{
+    color:#b5afa5;
+    font-size:11px;
+    border-top:1px solid var(--border);
+    padding-top:15px;
+    margin-top:18px;
+}
+
+.final-banner{
+    text-align:center;
+    padding:55px 15px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    margin-top:55px;
+}
+
+.final-banner h2{
+    color:var(--gold);
+    font-size:clamp(23px,6vw,40px);
+    letter-spacing:3px;
+}
+
+.final-banner p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:12px;
+}
+
+footer{
+    text-align:center;
+    padding:30px 10px;
+    color:#71695d;
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+@media(max-width:550px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding-top:55px}
+    .panel{padding:18px}
+}
+</style></head><body><header>
+    <div class="brand">
+        <div class="logo">♛</div>
+        <div>
+            <h2>CAESAR COMMAND</h2>
+            <p>IMPERIAL BLUEPRINT</p>
+        </div>
+    </div>
+    <a href="index.html" class="back">← COMMAND</a>
+</header><main><section class="hero">
+    <div class="eyebrow">THE VISION BEHIND THE EMPIRE</div><h1>THE <span>BLUEPRINT.</span></h1>
+
+<p class="hero-description">
+    A vision to build an intelligent ecosystem where ideas
+    become projects, builders become creators, and ambition
+    becomes something real.
+</p>
+
+<div class="motto">
+    POWER IS NOT GIVEN. IT IS CLAIMED.
+</div>
+
+</section><section class="section">
+    <div class="section-label">01 / OUR IDENTITY</div>
+    <h2>What Is CAESAR COMMAND?</h2><div class="panel">
+    <p class="section-intro">
+        CAESAR COMMAND is an evolving digital ecosystem designed
+        to bring artificial intelligence, learning, creativity,
+        collaboration and project development into one environment.
+    </p>
+
+    <p class="section-intro">
+        It is being built around one central idea:
+        people should have the tools and knowledge to turn their
+        ideas into practical achievements.
+    </p>
+
+    <div class="principle">
+        We do not measure power by what someone claims.
+        We measure it by what someone can create.
+    </div>
+</div>
+
+</section><section class="section">
+    <div class="section-label">02 / THE MISSION</div>
+    <h2>What We Stand For.</h2><div class="grid">
+
+    <div class="module">
+        <div class="module-icon">◈</div>
+        <h3>Intelligence</h3>
+        <p>
+            Make useful artificial intelligence accessible
+            for thinking, learning, planning and problem-solving.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">⚒</div>
+        <h3>Creation</h3>
+        <p>
+            Give people an environment to develop ideas,
+            organise projects and build practical solutions.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">◎</div>
+        <h3>Community</h3>
+        <p>
+            Connect ambitious builders, encourage collaboration
+            and create opportunities to learn from one another.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">✦</div>
+        <h3>Growth</h3>
+        <p>
+            Support continuous learning, experimentation
+            and the development of useful skills.
+        </p>
+    </div>
+
+</div>
+
+</section><section class="section">
+    <div class="section-label">03 / THE ECOSYSTEM</div>
+    <h2>Five Pillars. One Command.</h2><p class="section-intro">
+    Each section has a purpose. Together, they form the
+    foundation of the CAESAR COMMAND ecosystem.
+</p>
+
+<div class="grid">
+
+    <div class="module">
+        <div class="module-icon">◉</div>
+        <h3>CAESAR AI</h3>
+        <p>
+            The intelligence centre. Designed to assist with
+            questions, research, planning, ideas and creation.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">♜</div>
+        <h3>THE LEGION</h3>
+        <p>
+            The community centre for builders, collaboration,
+            project discovery and sharing skills.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">⌘</div>
+        <h3>DISCOVER</h3>
+        <p>
+            A place to explore opportunities, useful resources
+            and ideas worth investigating.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">✧</div>
+        <h3>THE ACADEMY</h3>
+        <p>
+            A learning environment for developing knowledge,
+            technical abilities and a builder mindset.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">⚙</div>
+        <h3>PROJECT FORGE</h3>
+        <p>
+            A project management workshop for organising goals,
+            milestones, priorities and progress.
+        </p>
+    </div>
+
+    <div class="module">
+        <div class="module-icon">♛</div>
+        <h3>THE COMMAND CENTRE</h3>
+        <p>
+            The central gateway connecting the different
+            parts of the CAESAR COMMAND experience.
+        </p>
+    </div>
+
+</div>
+
+</section><section class="section">
+    <div class="section-label">04 / THE ROADMAP</div>
+    <h2>Building The Empire.</h2><p class="section-intro">
+    The roadmap is a development direction, not a promise
+    that every feature is already available.
+</p>
+
+<div class="phase">
+    <div class="phase-number">PHASE 01</div>
+    <h3>Foundation</h3>
+    <p>
+        Establish the identity, website, core navigation
+        and first working tools.
+    </p>
+    <div class="phase-status">FOUNDATION ESTABLISHED</div>
+</div>
+
+<div class="phase">
+    <div class="phase-number">PHASE 02</div>
+    <h3>Intelligence & Utility</h3>
+    <p>
+        Improve CAESAR AI, strengthen the project tools,
+        expand learning resources and introduce more
+        practical capabilities.
+    </p>
+    <div class="phase-status">IN DEVELOPMENT</div>
+</div>
+
+<div class="phase">
+    <div class="phase-number">PHASE 03</div>
+    <h3>Connected Community</h3>
+    <p>
+        Develop accounts, shared project spaces, member
+        profiles and a more connected Legion experience.
+    </p>
+    <div class="phase-status">PLANNED</div>
+</div>
+
+<div class="phase">
+    <div class="phase-number">PHASE 04</div>
+    <h3>Expanded Ecosystem</h3>
+    <p>
+        Explore integrations, advanced services, partnerships
+        and additional tools that create genuine value.
+    </p>
+    <div class="phase-status">FUTURE DEVELOPMENT</div>
+</div>
+
+<div class="phase">
+    <div class="phase-number">PHASE 05</div>
+    <h3>Digital Economy</h3>
+    <p>
+        Explore responsible ways to introduce optional
+        digital asset utility, if it benefits the ecosystem
+        and its community.
+    </p>
+    <div class="phase-status">LONG-TERM VISION</div>
+</div>
+
+</section><section class="section">
+    <div class="section-label">05 / THE LONG-TERM VISION</div>
+    <h2>Beyond A Website.</h2><div class="future">
+    <h3>An Ecosystem That Evolves.</h3>
+
+    <p>
+        The long-term ambition is to grow CAESAR COMMAND
+        beyond a collection of web pages into a connected
+        environment for intelligence, creation, learning,
+        collaboration and digital services.
+    </p>
+
+    <br>
+
+    <p>
+        The CAESAR digital asset may eventually become
+        part of that wider ecosystem through clearly defined
+        utility. Any such integration must be supported by
+        real functionality, transparent rules and responsible
+        development.
+    </p>
+
+    <div class="warning">
+        The token is not a guarantee of profit, and no future
+        utility should be presented as available until it
+        has actually been developed and launched.
+    </div>
+</div>
+
+</section><section class="final-banner">
+    <h2>ONE EMPIRE.</h2>
+    <h2>ONE VISION.</h2>
+    <h2>ONE LEGION.</h2><p>THINK. CREATE. EXECUTE.</p>
+
+</section></main><footer>
+    CAESAR COMMAND · IMPERIAL BLUEPRINT<br><br>
+    POWER IS NOT GIVEN. IT IS CLAIMED.
+</footer></body>
+</html>
