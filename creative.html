@@ -28,7 +28,7 @@
 body {
   background:var(--bg);
   color:var(--text);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
   min-height:100vh;
 }
 
@@ -114,7 +114,6 @@ h1 {
   cursor:pointer;
   min-height:85px;
   font-size:12px;
-  transition:.2s;
 }
 
 .mode .icon {
@@ -266,6 +265,35 @@ select {
   margin-top:13px;
 }
 
+.result {
+  display:none;
+  margin-top:25px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:#0c0c0c;
+}
+
+.result img {
+  display:block;
+  width:100%;
+  max-height:650px;
+  object-fit:contain;
+  border-radius:9px;
+}
+
+.download {
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  color:#100d07;
+  background:var(--gold);
+  padding:14px;
+  border-radius:9px;
+  font-weight:bold;
+  margin-top:15px;
+}
+
 .examples {
   margin-top:30px;
 }
@@ -286,10 +314,6 @@ select {
   text-align:left;
   cursor:pointer;
   line-height:1.5;
-}
-
-.example:hover {
-  border-color:var(--gold);
 }
 
 footer {
@@ -375,7 +399,7 @@ footer {
   <div class="section-title" id="workspaceTitle">
     IMAGE GENERATION
   </div>
-  <div class="badge">AI STUDIO</div>
+  <div class="badge">PUTER AI</div>
 </div>
 
 <label class="upload" for="mediaInput">
@@ -396,38 +420,43 @@ footer {
 <textarea id="prompt"
 placeholder="Describe exactly what you want CAESAR to create...
 
-Example: Transform this ordinary stone into a luxurious black Mercedes-Benz. Show the transformation happening smoothly with realistic details, cinematic lighting and a dramatic camera movement."></textarea>
+Example: A luxurious black Mercedes-Benz parked outside a futuristic mansion, cinematic lighting, ultra realistic details."></textarea>
 
 <div class="settings">
 
 <label class="setting">
-  OUTPUT QUALITY
+  IMAGE QUALITY
   <select id="quality">
-    <option value="720p">720p</option>
-    <option value="1080p">1080p</option>
-    <option value="4k">4K (when supported)</option>
+    <option value="low">Standard</option>
+    <option value="medium">High</option>
+    <option value="high">Very High</option>
   </select>
 </label>
 
 <label class="setting">
-  VIDEO DURATION
-  <select id="duration">
-    <option value="5">5 seconds</option>
-    <option value="10">10 seconds</option>
-    <option value="15">15 seconds</option>
-    <option value="30">30 seconds</option>
+  IMAGE FORMAT
+  <select id="ratio">
+    <option value="1:1">Square</option>
+    <option value="16:9">Landscape</option>
+    <option value="9:16">Portrait</option>
   </select>
 </label>
 
 </div>
 
-<button class="generate" id="generateButton" disabled>
-  GENERATION ENGINE NOT CONNECTED
+<button class="generate" id="generateButton">
+  GENERATE IMAGE
 </button>
 
 <div class="status" id="status" aria-live="polite">
-  Creative workspace ready. AI generation will become
-  available when we connect the generation services.
+  Puter AI image engine ready. Sign in when requested to generate.
+</div>
+
+<div class="result" id="result">
+  <img id="generatedImage" alt="CAESAR generated image">
+  <a class="download" id="downloadButton" href="#" target="_blank" rel="noopener">
+    OPEN IMAGE TO SAVE
+  </a>
 </div>
 
 </section>
@@ -439,27 +468,27 @@ Example: Transform this ordinary stone into a luxurious black Mercedes-Benz. Sho
 <div class="example-list">
 
 <button class="example">
-  Transform a stone into a luxury black Mercedes-Benz with realistic cinematic effects.
+  Create a realistic black Mercedes-Benz with gold detailing, parked outside a luxury mansion at night.
 </button>
 
 <button class="example">
-  Bring my photograph to life with natural movements and expressions.
+  Create a futuristic city with flying cars, cinematic lighting and incredible detail.
 </button>
 
 <button class="example">
-  Create a futuristic city with flying cars and cinematic lighting.
+  Create a realistic Roman warrior wearing black and gold armour.
 </button>
 
 <button class="example">
-  Turn an ordinary room into a luxurious modern mansion.
+  Create a cinematic portrait of a mysterious man in a black suit.
 </button>
 
 <button class="example">
-  Create a realistic movie scene featuring a powerful Roman warrior.
+  Create a luxurious modern mansion surrounded by beautiful gardens.
 </button>
 
 <button class="example">
-  Animate a portrait into a realistic talking character.
+  Create a realistic futuristic spacecraft above Earth.
 </button>
 
 </div>
@@ -471,14 +500,23 @@ Example: Transform this ordinary stone into a luxurious black Mercedes-Benz. Sho
 
 </main>
 
+<script src="https://js.puter.com/v2/"></script>
+
 <script>
 const modes = document.querySelectorAll(".mode");
 const title = document.getElementById("workspaceTitle");
-const prompt = document.getElementById("prompt");
+const promptBox = document.getElementById("prompt");
 const mediaInput = document.getElementById("mediaInput");
 const preview = document.getElementById("preview");
 const uploadContent = document.getElementById("uploadContent");
-const status = document.getElementById("status");
+const statusBox = document.getElementById("status");
+const generateButton = document.getElementById("generateButton");
+const result = document.getElementById("result");
+const generatedImage = document.getElementById("generatedImage");
+const downloadButton = document.getElementById("downloadButton");
+
+let currentMode = "image";
+let uploadedFile = null;
 
 const configurations = {
   image: {
@@ -487,19 +525,19 @@ const configurations = {
   },
   video: {
     title:"VIDEO GENERATION",
-    placeholder:"Describe your video. You can also upload a photograph to animate..."
+    placeholder:"Describe your video. Video generation engine is not connected yet."
   },
   transform: {
     title:"OBJECT TRANSFORMATION",
-    placeholder:"Describe what should transform into what. Example: Turn this stone into a black Mercedes-Benz..."
+    placeholder:"Describe what should transform into what. Image editing engine is not connected yet."
   },
   face: {
     title:"FACE TRANSFORMATION",
-    placeholder:"Describe your face replacement or character transformation. Only use faces you have permission to use..."
+    placeholder:"Describe your face replacement or character transformation. Only use faces you have permission to use."
   },
   voice: {
     title:"VOICE LAB",
-    placeholder:"Describe the voice transformation you want. Upload an audio recording to use as your source..."
+    placeholder:"Describe the voice transformation you want. Voice engine is not connected yet."
   }
 };
 
@@ -508,18 +546,35 @@ modes.forEach(button => {
     modes.forEach(item => item.classList.remove("active"));
     button.classList.add("active");
 
-    const mode = configurations[button.dataset.mode];
+    currentMode = button.dataset.mode;
+    const config = configurations[currentMode];
 
-    title.textContent = mode.title;
-    prompt.placeholder = mode.placeholder;
+    title.textContent = config.title;
+    promptBox.placeholder = config.placeholder;
 
+    result.style.display = "none";
+    uploadedFile = null;
     mediaInput.value = "";
     preview.style.display = "none";
     preview.removeAttribute("src");
-    uploadContent.style.display = "block";
 
-    status.textContent = "Selected: " + mode.title +
-      ". Generation engine connection is pending.";
+    uploadContent.style.display = "block";
+    uploadContent.querySelector("strong").textContent =
+      "UPLOAD YOUR SOURCE FILE";
+    uploadContent.querySelector("small").textContent =
+      "Choose a photo, video or audio file";
+
+    if (currentMode === "image") {
+      generateButton.disabled = false;
+      generateButton.textContent = "GENERATE IMAGE";
+      statusBox.textContent =
+        "Puter AI image engine ready.";
+    } else {
+      generateButton.disabled = true;
+      generateButton.textContent = "ENGINE NOT CONNECTED YET";
+      statusBox.textContent =
+        config.title + " is not connected yet. We are building these engines separately.";
+    }
   });
 });
 
@@ -528,14 +583,14 @@ mediaInput.addEventListener("change", () => {
 
   if (!file) return;
 
-  const mode = document.querySelector(".mode.active").dataset.mode;
-
   if (file.size > 100 * 1024 * 1024) {
-    status.textContent = "File is too large. Choose a file under 100 MB.";
+    statusBox.textContent =
+      "File is too large. Choose a file under 100 MB.";
     mediaInput.value = "";
     return;
   }
 
+  uploadedFile = file;
   const url = URL.createObjectURL(file);
 
   if (file.type.startsWith("image/")) {
@@ -549,16 +604,86 @@ mediaInput.addEventListener("change", () => {
     uploadContent.querySelector("small").textContent = file.type;
   }
 
-  status.textContent = "Source file selected for " + mode + ".";
+  statusBox.textContent = "Source file selected: " + file.name;
 });
 
 document.querySelectorAll(".example").forEach(button => {
   button.addEventListener("click", () => {
-    prompt.value = button.textContent.trim();
-    prompt.focus();
+    promptBox.value = button.textContent.trim();
+    promptBox.focus();
   });
 });
 
+function showError(error) {
+  console.error("CAESAR Puter error:", error);
+
+  const message =
+    error?.message ||
+    error?.code ||
+    "Unknown error";
+
+  statusBox.textContent =
+    "Generation failed: " + message;
+}
+
+generateButton.addEventListener("click", async () => {
+
+  if (currentMode !== "image") return;
+
+  const prompt = promptBox.value.trim();
+
+  if (!prompt) {
+    statusBox.textContent =
+      "Please describe the image you want to create.";
+    promptBox.focus();
+    return;
+  }
+
+  if (typeof puter === "undefined" || !puter.ai) {
+    statusBox.textContent =
+      "Puter AI could not load. Check your internet connection and refresh the page.";
+    return;
+  }
+
+  generateButton.disabled = true;
+  generateButton.textContent = "CAESAR IS CREATING...";
+  statusBox.textContent =
+    "Connecting to Puter AI. Please wait...";
+  result.style.display = "none";
+
+  try {
+
+    const ratio = document.getElementById("ratio").value;
+    const quality = document.getElementById("quality").value;
+
+    statusBox.textContent =
+      "Generating your image. This may take a little while...";
+
+    const image = await puter.ai.txt2img(prompt, {
+      model: "gpt-image-2.6-flare",
+      quality: quality,
+      aspect_ratio: ratio
+    });
+
+    if (!image || !image.src) {
+      throw new Error("The image engine returned no image.");
+    }
+
+    generatedImage.src = image.src;
+    downloadButton.href = image.src;
+
+    result.style.display = "block";
+
+    statusBox.textContent =
+      "Image successfully generated by CAESAR.";
+
+  } catch (error) {
+    showError(error);
+  } finally {
+    generateButton.disabled = false;
+    generateButton.textContent = "GENERATE IMAGE";
+  }
+});
 </script>
 
 </body>
