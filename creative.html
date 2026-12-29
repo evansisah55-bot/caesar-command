@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>CAESAR | Creative Intelligence</title>
+
+<style>
+:root {
+  --bg:#090909;
+  --panel:#121212;
+  --panel2:#191919;
+  --gold:#d6ad52;
+  --gold2:#f4d17a;
+  --red:#8d2028;
+  --text:#f5f1e8;
+  --muted:#929292;
+  --border:#292929;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+  min-height:100vh;
+}
+
+header {
+  padding:19px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  color:var(--gold);
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span {
+  display:block;
+  color:#aaa;
+  font-size:9px;
+  letter-spacing:4px;
+  margin-top:4px;
+}
+
+.back {
+  color:var(--gold);
+  text-decoration:none;
+  font-size:13px;
+}
+
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:35px 18px 60px;
+}
+
+.hero {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:12px;
+}
+
+h1 {
+  font-size:clamp(27px,6vw,43px);
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.hero p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.section-title {
+  font-size:13px;
+  letter-spacing:2px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.modes {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.mode {
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:12px;
+  padding:16px 5px;
+  cursor:pointer;
+  min-height:85px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.mode .icon {
+  display:block;
+  font-size:23px;
+  margin-bottom:9px;
+}
+
+.mode.active {
+  border-color:var(--gold);
+  background:#211b10;
+  color:var(--gold2);
+}
+
+.workspace {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+}
+
+.workspace-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  gap:10px;
+}
+
+.badge {
+  font-size:10px;
+  color:var(--gold);
+  border:1px solid #65502a;
+  padding:6px 9px;
+  border-radius:20px;
+}
+
+.upload {
+  border:1px dashed #51452c;
+  background:#0e0e0e;
+  min-height:155px;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+
+.upload input {
+  display:none;
+}
+
+.upload-content .icon {
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.upload-content strong {
+  display:block;
+  color:var(--gold2);
+  font-size:13px;
+}
+
+.upload-content small {
+  display:block;
+  color:var(--muted);
+  margin-top:8px;
+  font-size:11px;
+}
+
+#preview {
+  display:none;
+  max-width:100%;
+  max-height:260px;
+  border-radius:9px;
+  object-fit:contain;
+}
+
+textarea {
+  width:100%;
+  min-height:125px;
+  background:#0c0c0c;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+  color:white;
+  font-size:14px;
+  line-height:1.6;
+  resize:vertical;
+  outline:none;
+  margin-top:17px;
+}
+
+textarea:focus {
+  border-color:var(--gold);
+}
+
+.settings {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:15px;
+}
+
+label.setting {
+  color:var(--muted);
+  font-size:11px;
+}
+
+select {
+  width:100%;
+  margin-top:8px;
+  background:#0c0c0c;
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:white;
+  padding:12px;
+  font-size:12px;
+}
+
+.generate {
+  width:100%;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(110deg,#9b7025,#e5c16e);
+  color:#100d07;
+  font-weight:900;
+  letter-spacing:2px;
+  padding:17px;
+  margin-top:20px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.generate:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.status {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  text-align:center;
+  margin-top:13px;
+}
+
+.examples {
+  margin-top:30px;
+}
+
+.example-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.example {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:#ddd;
+  border-radius:10px;
+  padding:13px;
+  font-size:12px;
+  text-align:left;
+  cursor:pointer;
+  line-height:1.5;
+}
+
+.example:hover {
+  border-color:var(--gold);
+}
+
+footer {
+  text-align:center;
+  color:#686868;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:45px;
+}
+
+@media(max-width:600px) {
+  .modes {
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .mode {
+    min-height:75px;
+  }
+
+  .settings {
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    CAESAR
+    <span>CREATIVE INTELLIGENCE</span>
+  </div>
+
+  <a class="back" href="index.html">← COMMAND</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">THE LEGION CREATIVE DIVISION</div>
+  <h1>CREATE WITHOUT LIMITS.</h1>
+  <p>
+    Transform imagination into images, cinematic videos,
+    animations and audio with artificial intelligence.
+  </p>
+</section>
+
+<div class="section-title">SELECT YOUR CREATIVE ENGINE</div>
+
+<section class="modes">
+
+<button class="mode active" data-mode="image">
+  <span class="icon">🖼️</span>
+  IMAGE
+</button>
+
+<button class="mode" data-mode="video">
+  <span class="icon">🎬</span>
+  VIDEO
+</button>
+
+<button class="mode" data-mode="transform">
+  <span class="icon">⚡</span>
+  TRANSFORM
+</button>
+
+<button class="mode" data-mode="face">
+  <span class="icon">🎭</span>
+  FACE SWAP
+</button>
+
+<button class="mode" data-mode="voice">
+  <span class="icon">🎙️</span>
+  VOICE
+</button>
+
+</section>
+
+<section class="workspace">
+
+<div class="workspace-head">
+  <div class="section-title" id="workspaceTitle">
+    IMAGE GENERATION
+  </div>
+  <div class="badge">AI STUDIO</div>
+</div>
+
+<label class="upload" for="mediaInput">
+
+  <div class="upload-content" id="uploadContent">
+    <div class="icon">＋</div>
+    <strong>UPLOAD YOUR SOURCE FILE</strong>
+    <small>Choose a photo, video or audio file</small>
+  </div>
+
+  <img id="preview" alt="Uploaded image preview">
+
+  <input type="file" id="mediaInput"
+    accept="image/*,video/*,audio/*">
+
+</label>
+
+<textarea id="prompt"
+placeholder="Describe exactly what you want CAESAR to create...
+
+Example: Transform this ordinary stone into a luxurious black Mercedes-Benz. Show the transformation happening smoothly with realistic details, cinematic lighting and a dramatic camera movement."></textarea>
+
+<div class="settings">
+
+<label class="setting">
+  OUTPUT QUALITY
+  <select id="quality">
+    <option value="720p">720p</option>
+    <option value="1080p">1080p</option>
+    <option value="4k">4K (when supported)</option>
+  </select>
+</label>
+
+<label class="setting">
+  VIDEO DURATION
+  <select id="duration">
+    <option value="5">5 seconds</option>
+    <option value="10">10 seconds</option>
+    <option value="15">15 seconds</option>
+    <option value="30">30 seconds</option>
+  </select>
+</label>
+
+</div>
+
+<button class="generate" id="generateButton" disabled>
+  GENERATION ENGINE NOT CONNECTED
+</button>
+
+<div class="status" id="status" aria-live="polite">
+  Creative workspace ready. AI generation will become
+  available when we connect the generation services.
+</div>
+
+</section>
+
+<section class="examples">
+
+<div class="section-title">CREATIVE PROMPT IDEAS</div>
+
+<div class="example-list">
+
+<button class="example">
+  Transform a stone into a luxury black Mercedes-Benz with realistic cinematic effects.
+</button>
+
+<button class="example">
+  Bring my photograph to life with natural movements and expressions.
+</button>
+
+<button class="example">
+  Create a futuristic city with flying cars and cinematic lighting.
+</button>
+
+<button class="example">
+  Turn an ordinary room into a luxurious modern mansion.
+</button>
+
+<button class="example">
+  Create a realistic movie scene featuring a powerful Roman warrior.
+</button>
+
+<button class="example">
+  Animate a portrait into a realistic talking character.
+</button>
+
+</div>
+</section>
+
+<footer>
+  CAESAR CREATIVE INTELLIGENCE · ONE EMPIRE. ONE VISION. ONE LEGION.
+</footer>
+
+</main>
+
+<script>
+const modes = document.querySelectorAll(".mode");
+const title = document.getElementById("workspaceTitle");
+const prompt = document.getElementById("prompt");
+const mediaInput = document.getElementById("mediaInput");
+const preview = document.getElementById("preview");
+const uploadContent = document.getElementById("uploadContent");
+const status = document.getElementById("status");
+
+const configurations = {
+  image: {
+    title:"IMAGE GENERATION",
+    placeholder:"Describe the image you want CAESAR to create from scratch..."
+  },
+  video: {
+    title:"VIDEO GENERATION",
+    placeholder:"Describe your video. You can also upload a photograph to animate..."
+  },
+  transform: {
+    title:"OBJECT TRANSFORMATION",
+    placeholder:"Describe what should transform into what. Example: Turn this stone into a black Mercedes-Benz..."
+  },
+  face: {
+    title:"FACE TRANSFORMATION",
+    placeholder:"Describe your face replacement or character transformation. Only use faces you have permission to use..."
+  },
+  voice: {
+    title:"VOICE LAB",
+    placeholder:"Describe the voice transformation you want. Upload an audio recording to use as your source..."
+  }
+};
+
+modes.forEach(button => {
+  button.addEventListener("click", () => {
+    modes.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const mode = configurations[button.dataset.mode];
+
+    title.textContent = mode.title;
+    prompt.placeholder = mode.placeholder;
+
+    mediaInput.value = "";
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+    uploadContent.style.display = "block";
+
+    status.textContent = "Selected: " + mode.title +
+      ". Generation engine connection is pending.";
+  });
+});
+
+mediaInput.addEventListener("change", () => {
+  const file = mediaInput.files[0];
+
+  if (!file) return;
+
+  const mode = document.querySelector(".mode.active").dataset.mode;
+
+  if (file.size > 100 * 1024 * 1024) {
+    status.textContent = "File is too large. Choose a file under 100 MB.";
+    mediaInput.value = "";
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  if (file.type.startsWith("image/")) {
+    preview.src = url;
+    preview.style.display = "block";
+    uploadContent.style.display = "none";
+  } else {
+    preview.style.display = "none";
+    uploadContent.style.display = "block";
+    uploadContent.querySelector("strong").textContent = file.name;
+    uploadContent.querySelector("small").textContent = file.type;
+  }
+
+  status.textContent = "Source file selected for " + mode + ".";
+});
+
+document.querySelectorAll(".example").forEach(button => {
+  button.addEventListener("click", () => {
+    prompt.value = button.textContent.trim();
+    prompt.focus();
+  });
+});
+
+</script>
+
+</body>
+</html>
