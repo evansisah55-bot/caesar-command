@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>CAESAR CORE | Experimental Intelligence</title>
+<style>
+:root{--gold:#d8b45c;--gold2:#ffe3a0;--red:#9d2434;--bg:#07090d;--panel:#10141b;--muted:#9299a4;--line:rgba(216,180,92,.24)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#251a12 0%,transparent 45%),var(--bg);color:#f4f0e8;font-family:Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+header{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(7,9,13,.94);position:sticky;top:0;z-index:5}.brand{color:var(--gold);font-weight:800;letter-spacing:3px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:4px}.head-actions{display:flex;gap:9px;align-items:center}.pill,.back{font-size:10px;border:1px solid var(--line);border-radius:30px;padding:8px 11px;color:var(--gold2);text-decoration:none}.pill{color:#8ce8ae}
+main{width:min(980px,100%);margin:auto;padding:22px 14px 38px}.hero{text-align:center;padding:12px 0 20px}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold)}h1{font-size:29px;letter-spacing:6px;color:var(--gold2);margin:12px 0 6px}.hero p{font-size:11px;letter-spacing:2px;color:var(--muted)}.core-mark{width:94px;height:94px;margin:15px auto;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:bold;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#fff0bd,#a97828 24%,#2b1a11 60%,#08090c 78%);box-shadow:0 0 30px #b98a3455,inset 0 0 20px #ffe2a0}.notice{border:1px solid rgba(104,207,255,.24);background:#0c1720;color:#b9dff0;padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.6;margin-bottom:15px}.layout{display:grid;grid-template-columns:280px 1fr;gap:14px}.panel{background:linear-gradient(145deg,rgba(20,24,32,.97),rgba(10,12,17,.97));border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 15px 40px #0005}.panel h2{font-size:11px;letter-spacing:2px;color:var(--gold);margin:0 0 12px}.memory-help{font-size:11px;line-height:1.5;color:var(--muted);margin:0 0 10px}textarea{width:100%;min-height:145px;resize:vertical;background:#080c12;color:#f4f0e8;border:1px solid #4c412c;border-radius:9px;padding:11px;outline:none;font-size:12px;line-height:1.5}textarea:focus,input:focus{border-color:var(--gold)}.btn{border:1px solid var(--line);background:#17140f;color:var(--gold2);border-radius:8px;padding:10px 12px;font-size:10px;letter-spacing:1px}.btn.primary{background:linear-gradient(135deg,#9c7027,#d8b45c);color:#171008;border:0;font-weight:bold}.memory-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}.small-status{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.5}.chat-panel{min-width:0}.chat-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.chat-head strong{font-size:11px;letter-spacing:2px;color:var(--gold)}.chat-box{height:440px;overflow:auto;padding:10px;background:#080b10;border:1px solid rgba(255,255,255,.06);border-radius:10px}.message{max-width:94%;padding:11px 12px;border-radius:10px;margin:8px 0;line-height:1.55;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{margin-left:auto;background:#352918;border:1px solid #765a2d}.message.ai{background:#111a23;border:1px solid #273442}.label{display:block;color:var(--gold);font-size:9px;letter-spacing:1.5px;margin-bottom:5px}.composer{margin-top:12px}.input-row{display:flex;gap:8px}input{min-width:0;flex:1;background:#080c12;color:white;border:1px solid #51432c;border-radius:9px;padding:13px;outline:none}.send{min-width:88px}.tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.tools button{background:#111722;border:1px solid #303442;color:#c8cbd0;border-radius:20px;padding:8px 10px;font-size:10px}.status{min-height:17px;color:var(--muted);font-size:10px;margin-top:9px}footer{text-align:center;color:#68717d;font-size:9px;letter-spacing:2px;padding:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.chat-box{height:390px}.hero{padding-top:4px}}@media(max-width:420px){header{padding:0 10px}.brand{font-size:12px}.pill{display:none}.input-row{gap:5px}.send{min-width:72px;padding:10px 8px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html" style="text-decoration:none">CAESAR COMMAND<small>THE EMPIRE OF BUILDERS</small></a><div class="head-actions"><span class="pill" id="connection">● CHECKING</span><a class="back" href="ai.html">CAESAR AI</a><a class="back" href="index.html">HOME</a></div></header>
+<main>
+<section class="hero"><div class="eyebrow">EXPERIMENTAL INTELLIGENCE ENGINE</div><div class="core-mark">C²</div><h1>CAESAR CORE</h1><p>REASON · REMEMBER · BUILD</p></section>
+<div class="notice"><strong>Architecture note:</strong> CORE has its own interface, backend route, instructions and local memory. This first version still uses the same Gemini model provider as CAESAR AI; it is not a separately trained model. Saved memories and chat history stay in this browser on this device.</div>
+<div class="layout">
+<aside class="panel"><h2>◈ CORE MEMORY</h2><p class="memory-help">Add facts or project notes that CORE should receive with future messages. Put one memory on each line, then save.</p><textarea id="memoryInput" placeholder="My current project is CAESAR COMMAND&#10;I am learning Python&#10;Explain code step by step"></textarea><div class="memory-actions"><button class="btn primary" id="saveMemory">SAVE MEMORY</button><button class="btn" id="clearMemory">CLEAR</button></div><div class="small-status" id="memoryStatus">Memory is stored locally in this browser.</div></aside>
+<section class="panel chat-panel"><div class="chat-head"><strong>◈ CORE CONVERSATION</strong><button class="btn" id="clearChat">CLEAR CHAT</button></div><div class="chat-box" id="chatBox" aria-live="polite"></div><form class="composer" id="chatForm"><div class="input-row"><input id="messageInput" maxlength="5000" autocomplete="off" placeholder="Talk to CAESAR CORE..." required><button class="btn primary send" id="sendButton" type="submit">SEND ➤</button></div></form><div class="tools"><button type="button" data-prompt="Help me reason through a difficult problem step by step.">◈ Reasoning</button><button type="button" data-prompt="Help me plan the next development milestone for CAESAR COMMAND.">⌘ Build CAESAR</button><button type="button" data-prompt="Teach me a programming concept with a simple example.">✧ Teach me</button></div><div class="status" id="status"></div></section>
+</div>
+</main><footer>CAESAR COMMAND · ONE EMPIRE. ONE VISION. ONE LEGION.</footer>
+<script src="core-memory.js"></script>
+<script>
+const chatBox=document.getElementById('chatBox');
+const form=document.getElementById('chatForm');
+const input=document.getElementById('messageInput');
+const sendButton=document.getElementById('sendButton');
+const statusText=document.getElementById('status');
+const memoryInput=document.getElementById('memoryInput');
+let history=CaesarCoreMemory.getChat();
+let memories=CaesarCoreMemory.getMemories();
+let sending=false;
+
+function addMessage(role,text){
+ const box=document.createElement('div');box.className='message '+(role==='user'?'user':'ai');
+ const label=document.createElement('span');label.className='label';label.textContent=role==='user'?'YOU':'CAESAR CORE';
+ const body=document.createElement('div');body.textContent=text;
+ box.append(label,body);chatBox.appendChild(box);chatBox.scrollTop=chatBox.scrollHeight;
+}
+function render(){chatBox.innerHTML='';if(!history.length){addMessage('ai','CORE ONLINE. I am a separate experimental interface with my own instructions and memory context. What shall we work on?');return;}history.forEach(item=>addMessage(item.role==='user'?'user':'ai',item.text));}
+function updateConnection(){const el=document.getElementById('connection');el.textContent=navigator.onLine?'● ONLINE':'● OFFLINE';el.style.color=navigator.onLine?'#8ce8ae':'#ff7777';}
+function saveMemories(){memories=memoryInput.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30);try{CaesarCoreMemory.saveMemories(memories);memoryInput.value=memories.join('\n');document.getElementById('memoryStatus').textContent=memories.length+' memory item(s) saved on this device.';}catch(e){document.getElementById('memoryStatus').textContent='Could not save memory. Check browser storage.';}}
+async function sendMessage(text){text=String(text||'').trim();if(!text||sending)return;if(!navigator.onLine){statusText.textContent='You are offline. Connect to the internet and try again.';return;}sending=true;sendButton.disabled=true;sendButton.textContent='WAIT...';addMessage('user',text);history.push({role:'user',text});input.value='';statusText.textContent='CAESAR CORE is thinking...';
+ try{const response=await fetch('/api/core',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(0,-1).slice(-12),memories})});const data=await response.json();if(!response.ok)throw new Error(data.error||'CORE request failed.');if(!data.reply)throw new Error('CORE returned an empty response.');addMessage('model',data.reply);history.push({role:'model',text:data.reply});history=history.slice(-40);CaesarCoreMemory.saveChat(history);statusText.textContent='';}
+ catch(error){history=history.slice(0,-1);statusText.textContent=error.message;addMessage('model','I could not complete that request. Please check your connection and try again.');}
+ finally{sending=false;sendButton.disabled=false;sendButton.textContent='SEND ➤';input.focus();}}
+form.addEventListener('submit',event=>{event.preventDefault();sendMessage(input.value);});
+document.querySelectorAll('[data-prompt]').forEach(button=>button.addEventListener('click',()=>sendMessage(button.dataset.prompt)));
+document.getElementById('saveMemory').addEventListener('click',saveMemories);
+document.getElementById('clearMemory').addEventListener('click',()=>{if(!confirm('Delete all CAESAR CORE memories saved on this device?'))return;CaesarCoreMemory.clearMemories();memories=[];memoryInput.value='';document.getElementById('memoryStatus').textContent='Local memories cleared.';});
+document.getElementById('clearChat').addEventListener('click',()=>{if(sending||!confirm('Clear the CAESAR CORE conversation saved on this device?'))return;history=[];CaesarCoreMemory.clearChat();render();statusText.textContent='Conversation cleared.';});
+memoryInput.value=memories.join('\n');render();updateConnection();window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);
+</script>
+</body></html>
